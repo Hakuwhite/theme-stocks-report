@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Signal - 2026年12月11日</title>
+<style>
+:root {
+  --bg: #ffffff; --bg2: #f7f7f5; --bg3: #f0efe9;
+  --text: #1a1a1a; --text2: #666660; --text3: #999990;
+  --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.15);
+  --green-bg: #ecfdf5; --green-text: #065f46; --green-badge: #d1fae5;
+  --red-bg: #fef2f2; --red-text: #991b1b; --red-badge: #fee2e2;
+  --blue-bg: #eff6ff; --blue-text: #1e40af;
+  --amber-bg: #fffbeb; --amber-text: #92400e;
+  --gray-badge: #f3f4f6; --gray-badge-text: #4b5563;
+  --radius: 12px; --radius-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a; --bg2: #242420; --bg3: #2e2e28;
+    --text: #e8e8e0; --text2: #a0a098; --text3: #707068;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+    --green-bg: #052e16; --green-text: #86efac; --green-badge: #064e3b;
+    --red-bg: #450a0a; --red-text: #fca5a5; --red-badge: #7f1d1d;
+    --blue-bg: #172554; --blue-text: #93c5fd;
+    --amber-bg: #451a03; --amber-text: #fcd34d;
+    --gray-badge: #374151; --gray-badge-text: #d1d5db;
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans',
+               'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  background: var(--bg3); color: var(--text); line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem; }
+.header { margin-bottom: 1.5rem; }
+.header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.header .meta { font-size: 13px; color: var(--text3); }
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.stat {
+  background: var(--bg); border-radius: var(--radius); padding: 14px 16px;
+  border: 0.5px solid var(--border);
+}
+.stat .label { font-size: 12px; color: var(--text3); margin-bottom: 2px; }
+.stat .value { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+.section {
+  background: var(--bg); border-radius: var(--radius);
+  padding: 20px 24px; margin-bottom: 1.5rem;
+  border: 0.5px solid var(--border);
+}
+.section-title {
+  font-size: 18px; font-weight: 600; letter-spacing: -0.01em;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.section-meta { font-size: 13px; color: var(--text3); margin-bottom: 12px; }
+
+.subsection { margin-top: 16px; }
+.subsection-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.card {
+  background: var(--bg); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px;
+  border-left: 4px solid var(--border);
+}
+.card.card-bull { border-left-color: var(--red-text); }
+.card.card-bear { border-left-color: var(--blue-text); }
+.card.card-neutral { border-left-color: var(--text3); }
+.card .badges { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.badge-conf-high { background: var(--red-badge); color: var(--red-text); }
+.badge-conf-mid { background: var(--amber-bg); color: var(--amber-text); }
+.badge-conf-low { background: var(--blue-bg); color: var(--blue-text); }
+.badge-bull { background: var(--red-badge); color: var(--red-text); }
+.badge-bear { background: var(--blue-bg); color: var(--blue-text); }
+.badge-neutral { background: var(--gray-badge); color: var(--gray-badge-text); }
+.badge-news { font-size: 11px; color: var(--text3); padding: 3px 0; }
+.card h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.01em; }
+.card .summary { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 14px; }
+
+.sectors { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.sector-group { flex: 1; min-width: 140px; }
+.sector-label { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.sector-label.bull { color: var(--red-text); }
+.sector-label.bear { color: var(--blue-text); }
+.sector-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.sector-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+.sector-tag.bull { background: var(--green-bg); color: var(--green-text); }
+.sector-tag.bear { background: var(--red-bg); color: var(--red-text); }
+
+.top-stocks { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.stock-pill {
+  font-size: 12px; padding: 3px 10px; border-radius: 14px;
+  background: var(--bg2); color: var(--text2);
+}
+
+.trade-idea {
+  background: var(--bg2); border-radius: var(--radius-sm);
+  padding: 10px 14px; font-size: 13px; color: var(--text2); line-height: 1.6;
+}
+
+.compact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.compact-card {
+  background: var(--bg); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+  border-left: 4px solid var(--border);
+}
+.compact-card.card-bull { border-left-color: var(--red-text); }
+.compact-card.card-bear { border-left-color: var(--blue-text); }
+.compact-card.card-neutral { border-left-color: var(--text3); }
+.compact-card .badges { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.compact-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.compact-card .summary { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+.news-list { list-style: none; padding: 0; }
+.news-list li {
+  padding: 10px 0; border-bottom: 0.5px solid var(--border);
+}
+.news-list li:last-child { border-bottom: none; }
+
+.table-wrap { overflow-x: auto; }
+.stocks-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.stocks-table th, .stocks-table td {
+  padding: 8px 10px; text-align: left; border-bottom: 0.5px solid var(--border);
+}
+.stocks-table th {
+  font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase;
+}
+.stocks-table .rank { color: var(--text3); width: 32px; }
+.stocks-table .code { font-family: 'Menlo', monospace; }
+.stocks-table .theme-cell { color: var(--text3); font-size: 12px; }
+
+.catalyst-card {
+  background: var(--bg2); border-radius: var(--radius);
+  padding: 14px 18px; margin-bottom: 12px;
+  border: 0.5px solid var(--border);
+}
+.catalyst-head {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.catalyst-rank {
+  background: var(--text); color: var(--bg);
+  width: 24px; height: 24px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600;
+}
+.catalyst-code { font-family: 'Menlo', monospace; font-weight: 600; }
+.catalyst-name { font-weight: 500; flex: 1; }
+.catalyst-row { display: flex; gap: 10px; padding: 4px 0; font-size: 13px; line-height: 1.6; }
+.catalyst-label {
+  flex-shrink: 0; width: 70px; font-size: 12px;
+  color: var(--text3); font-weight: 500; padding-top: 2px;
+}
+.catalyst-text { flex: 1; color: var(--text); }
+.catalyst-rationale {
+  margin-top: 8px; padding: 8px 12px;
+  background: var(--bg); border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--text2); line-height: 1.5;
+}
+
+.stock-details { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.stock-detail {
+  background: var(--bg); border-radius: var(--radius-sm);
+  padding: 10px 12px; border: 0.5px solid var(--border);
+}
+.stock-detail-head {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.stock-code { font-family: 'Menlo', monospace; }
+.stock-name { font-weight: 500; flex: 1; min-width: 100px; }
+.stock-tv { color: var(--text3); font-size: 12px; margin-left: auto; }
+.stock-industry { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+.stock-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+.stock-card {
+  background: var(--bg); border-radius: var(--radius);
+  border: 0.5px solid var(--border); margin-bottom: 14px;
+  overflow: hidden;
+}
+.stock-card-head {
+  background: var(--bg2); padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.stock-score { margin-left: auto; color: var(--text2); font-size: 13px; }
+.stock-card-body { padding: 12px 18px; }
+.stock-meta-row {
+  display: flex; gap: 12px; padding: 6px 0;
+  font-size: 13px; line-height: 1.6;
+  border-top: 0.5px solid var(--border);
+}
+.stock-meta-row:first-child { border-top: none; }
+.meta-label {
+  flex-shrink: 0; width: 80px;
+  color: var(--text3); font-size: 12px; font-weight: 500;
+}
+.stock-meta-row > span:last-child { flex: 1; }
+
+.catalyst-divider {
+  margin-top: 12px; padding-top: 10px;
+  border-top: 0.5px dashed var(--border2);
+  font-size: 13px; font-weight: 600;
+  color: var(--text2);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.news-list-inline { margin-top: 12px; }
+
+.cost-section { background: var(--bg2); }
+.cost-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+.cost-cell { flex: 1; min-width: 120px; }
+.cost-label { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+.cost-value { font-size: 22px; font-weight: 600; }
+.cost-sub { font-size: 11px; color: var(--text3); }
+
+.footer {
+  font-size: 12px; color: var(--text3); padding: 14px 0;
+  border-top: 0.5px solid var(--border2); margin-top: 1rem; text-align: center;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 1rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .compact-grid { grid-template-columns: 1fr; }
+  .header h1 { font-size: 22px; }
+  .stocks-table { font-size: 11px; }
+  .stocks-table th, .stocks-table td { padding: 6px 8px; }
+  .catalyst-row { flex-direction: column; gap: 2px; }
+  .catalyst-label { width: auto; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Market Signal</h1>
+    <div class="meta">2026年12月11日（金）08:43 配信
+      ／ 対象日: 20261211</div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">📡 本日のテーマ＆ニュース解説</h2>
+    <div class="section-meta">⚠ tachibana 0件 / ✓ finnhub 36件</div>
+    <div class="card card-bull">
+    <div class="badges">
+      <span class="badge badge-conf-mid">注目度 34%</span>
+      <span class="badge badge-bull">強気</span>
+      <span class="badge-news">2件のニュース</span>
+    </div>
+    <h2>データセンター・クラウド</h2>
+    <div class="summary">プーチンが北極の炭鉱をデータセンターに転用する構想を提案、Googleは商取引AIでEC統合を推進</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bull">注目セクター</div>
+              <div class="sector-tags"><span class="sector-tag bull">データセンター建設・運営（さくらインターネット等）</span><span class="sector-tag bull">冷却システムメーカー（高砂熱学工業等）</span><span class="sector-tag bull">電力インフラ企業</span><span class="sector-tag bull">EC支援SaaS・マーケティング支援</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: データセンター需要の拡大トレンドは継続中。国内ではさくらインターネットや日本電気（NEC）のデータセンター事業、冷却関連の高砂熱学工業等に注目。</div>
+    
+  </div><div class="card card-bull">
+    <div class="badges">
+      <span class="badge badge-conf-low">注目度 10%</span>
+      <span class="badge badge-bull">強気</span>
+      <span class="badge-news">1件のニュース</span>
+    </div>
+    <h2>米中関税・貿易</h2>
+    <div class="summary">トランプ大統領が米中貿易休戦の延長を表明、貿易摩擦リスクが一時的に後退</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bull">注目セクター</div>
+              <div class="sector-tags"><span class="sector-tag bull">電子部品メーカー（村田製作所・TDK等）</span><span class="sector-tag bull">自動車部品（中国生産比率高い企業）</span><span class="sector-tag bull">総合商社（中国向け資源・食品）</span><span class="sector-tag bull">工作機械メーカー</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: 米中貿易休戦延長は中国依存度の高い輸出企業にとって安心材料。村田製作所・TDK・ファナック等の中国売上比率が高い銘柄への買い安心感に繋がる。</div>
+    
+  </div><div class="card card-bull">
+    <div class="badges">
+      <span class="badge badge-conf-low">注目度 10%</span>
+      <span class="badge badge-bull">強気</span>
+      <span class="badge-news">1件のニュース</span>
+    </div>
+    <h2>宇宙・衛星</h2>
+    <div class="summary">AmazonがEric SchmidtのRelativity Spaceと提携し次世代衛星打ち上げを推進</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bull">注目セクター</div>
+              <div class="sector-tags"><span class="sector-tag bull">宇宙関連部品・素材メーカー（IHI、三菱電機等）</span><span class="sector-tag bull">衛星通信関連（スカパーJSAT等）</span><span class="sector-tag bull">衛星データ活用企業</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: Amazon・Googleなどの大手IT企業による衛星インターネット投資拡大は、日本の宇宙関連サプライヤー（IHI・三菱電機・NEC等）の受注増加期待につながりうる。</div>
+    
+  </div><div class="card card-neutral">
+    <div class="badges">
+      <span class="badge badge-conf-mid">注目度 36%</span>
+      <span class="badge badge-neutral">中立</span>
+      <span class="badge-news">3件のニュース</span>
+    </div>
+    <h2>中東情勢</h2>
+    <div class="summary">イスラエルでネタニヤフ首相が失権しアイゼンコット新指導者が誕生、政治的不確実性が継続</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bull">注目セクター</div>
+              <div class="sector-tags"><span class="sector-tag bull">防衛関連（川崎重工・三菱重工等）</span></div>
+            </div><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">原油輸入依存企業（航空・化学・電力）</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: イスラエルの政権交代は中東地政学リスクの変数。短期的には原油価格の動向に注目。地政学的緊張が継続する場合は防衛関連株への資金流入が続く可能性。</div>
+    
+  </div><div class="card card-bear">
+    <div class="badges">
+      <span class="badge badge-conf-high">注目度 80%</span>
+      <span class="badge badge-bear">弱気</span>
+      <span class="badge-news">6件のニュース</span>
+    </div>
+    <h2>AI・生成AI</h2>
+    <div class="summary">NvidiaのAIチップ密輸疑惑・ネオクラウド資金リスク懸念でAI関連株が全面安、ダウ1500ドル超下落</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">半導体設計・製造（GPU関連）</span><span class="sector-tag bear">AIクラウドサーバー・データセンター向け機器メーカー</span><span class="sector-tag bear">AIインフラ関連商社</span><span class="sector-tag bear">エッジAI・組み込みAI開発企業</span><span class="sector-tag bear">AI関連ソフトウェア・SaaS</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: 米国AI関連株の急落は国内のAIインフラ関連株（さくらインターネット・GMOインターネット等）への売り圧力に直結。短期的に押し目を待つ戦略が賢明だが、値ごろ感が出た段階での拾いも検討余地あり。</div>
+    
+  </div><div class="card card-bear">
+    <div class="badges">
+      <span class="badge badge-conf-high">注目度 68%</span>
+      <span class="badge badge-bear">弱気</span>
+      <span class="badge-news">4件のニュース</span>
+    </div>
+    <h2>米国インフレ・金利上昇</h2>
+    <div class="summary">米CPIは3.7%と高止まり、FRBのタカ派姿勢が株式市場を直撃しダウ1500ドル超の急落</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bull">注目セクター</div>
+              <div class="sector-tags"><span class="sector-tag bull">銀行・地銀（金利上昇メリット）</span><span class="sector-tag bull">保険会社（運用利回り改善）</span></div>
+            </div><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">グロース株全般（高PER銘柄）</span><span class="sector-tag bear">不動産・REIT</span><span class="sector-tag bear">高配当株・ユーティリティ</span><span class="sector-tag bear">住宅関連</span><span class="sector-tag bear">個人消費関連（小売・外食）</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: FRBのタカ派転換で米長期金利上昇→日米金利差拡大→円安加速の可能性。国内銀行株（三菱UFJ・三井住友等）はプラスだが、高PER成長株は売り圧力が強まる。</div>
+    
+  </div><div class="card card-bear">
+    <div class="badges">
+      <span class="badge badge-conf-mid">注目度 34%</span>
+      <span class="badge badge-bear">弱気</span>
+      <span class="badge-news">2件のニュース</span>
+    </div>
+    <h2>半導体</h2>
+    <div class="summary">NvidiaのCEOがAIチップの中国密輸問題で議会公聴会に召喚、株価はフアン復帰前水準まで急落</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">半導体製造装置（東京エレクトロン、アドバンテスト、レーザーテック）</span><span class="sector-tag bear">半導体材料（信越化学、SUMCO）</span><span class="sector-tag bear">半導体商社（丸文、加賀電子）</span><span class="sector-tag bear">後工程装置メーカー</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: Nvidia株の急落は東京エレクトロン・レーザーテック等の寄り付きに強い売り圧力。ただし中長期のAI需要は不変との見方もあり、過度な下落は押し目買いの機会になりうる。</div>
+    
+  </div><div class="card card-bear">
+    <div class="badges">
+      <span class="badge badge-conf-low">注目度 24%</span>
+      <span class="badge badge-bear">弱気</span>
+      <span class="badge-news">2件のニュース</span>
+    </div>
+    <h2>自動車</h2>
+    <div class="summary">米自動車産業が中国勢・南部州との競争激化、マセラティは中国との提携で再建を模索</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bull">注目セクター</div>
+              <div class="sector-tags"><span class="sector-tag bull">EV部品・バッテリー材料メーカー（パナソニック等）</span></div>
+            </div><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">完成車メーカー（トヨタ・ホンダ・日産）</span><span class="sector-tag bear">自動車部品メーカー（デンソー・アイシン等）</span><span class="sector-tag bear">中国市場依存度の高い自動車関連企業</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: 中国自動車メーカーの競争力強化は日系完成車・部品メーカーへの中長期的な逆風。特に北米市場でのシェア争いが激化している状況を踏まえ、EV転換の遅い企業は要注意。</div>
+    
+  </div><div class="card card-bear">
+    <div class="badges">
+      <span class="badge badge-conf-low">注目度 20%</span>
+      <span class="badge badge-bear">弱気</span>
+      <span class="badge-news">1件のニュース</span>
+    </div>
+    <h2>ビットコイン・暗号資産</h2>
+    <div class="summary">FRBのタカ派スタンスとインフレ高止まりでビットコインが急落、Strategy（旧MicroStrategy）が8%下落</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">暗号資産関連株（マネックスグループ等）</span><span class="sector-tag bear">暗号資産取引所関連（SBI等）</span><span class="sector-tag bear">マイニング関連企業</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: ビットコイン急落はマネックスグループ（コインチェック親会社）やSBIホールディングスの暗号資産事業に短期的な逆風。リスクオフムードの高まりで売りが先行する可能性。</div>
+    
+  </div><div class="card card-bear">
+    <div class="badges">
+      <span class="badge badge-conf-low">注目度 10%</span>
+      <span class="badge badge-bear">弱気</span>
+      <span class="badge-news">1件のニュース</span>
+    </div>
+    <h2>米国政府機能・財政</h2>
+    <div class="summary">米国政府機関閉鎖の期限が迫る中、上院は規模縮小した暫定予算案に軸足を移している</div>
+    <div class="sectors"><div class="sector-group">
+              <div class="sector-label bear">警戒セクター</div>
+              <div class="sector-tags"><span class="sector-tag bear">米国株連動型ETF・ファンド</span><span class="sector-tag bear">リスク資産全般</span><span class="sector-tag bear">対米輸出依存度の高い輸出企業</span></div>
+            </div></div>
+    <div class="trade-idea"><strong>💡 投資アイデア</strong>: 米政府機関閉鎖が現実化した場合はリスクオフで円高・株安方向に。輸出関連株への短期的な売り圧力に注意が必要。</div>
+    
+  </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">💸 セクター別 資金フロー</h2>
+    <div class="section-meta" style="color:var(--text2);margin-bottom:8px;">時系列: 米国市場(前夜)の終値 → 日本市場(本日)の寄付前 という順番で米国を先行指標として参照しています。</div>
+    <div class="section-meta">為替レート: <strong>1ドル = ¥161.59</strong> （リアルタイム・取得 2026-12-11 08:10）</div>
+    <div class="subsection">
+      <h3 class="subsection-title">🇺🇸 米国セクター資金フロー（12/10 終値）</h3>
+      <div class="sector-label" style="color:var(--text2);">売買代金ランキング TOP10（▲=加重平均+ 資金流入 ▼=加重平均- 資金流出）</div>
+      <div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 半導体</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                45銘柄 (4↑/41↓) ・ 売買代金合計 22.5兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -4.28%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -4.63%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>MU</strong></span>
+                    <span class="stock-name">マイクロン・テクノロジー</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.97%</span>
+                    <span class="stock-tv">5.5兆円</span>
+                  </div>
+                  <div class="stock-industry">[半導体]</div>
+                  <div class="stock-desc">DRAM、NAND、CMOSイメージ・センサー、その他半導体部品を製造</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>NVDA</strong></span>
+                    <span class="stock-name">エヌビディア</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-5.46%</span>
+                    <span class="stock-tv">5.4兆円</span>
+                  </div>
+                  <div class="stock-industry">[半導体]</div>
+                  <div class="stock-desc">パソコン上で使用されるグラフィックチップ製造</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>AVGO</strong></span>
+                    <span class="stock-name">ブロードコム</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.99%</span>
+                    <span class="stock-tv">3.0兆円</span>
+                  </div>
+                  <div class="stock-industry">[半導体]</div>
+                  <div class="stock-desc">アナログ半導体装置のグローバルサプライヤー</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>AMD</strong></span>
+                    <span class="stock-name">アドバンスト・マイクロ・デバイセズ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.94%</span>
+                    <span class="stock-tv">1.8兆円</span>
+                  </div>
+                  <div class="stock-industry">[半導体]</div>
+                  <div class="stock-desc">半導体の製造、研究・開発、販売拠点、管理用施設を世界中に保有</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>TSM</strong></span>
+                    <span class="stock-name">台湾積体電路製造股分有限公司</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-5.03%</span>
+                    <span class="stock-tv">1.2兆円</span>
+                  </div>
+                  <div class="stock-industry">[半導体]</div>
+                  <div class="stock-desc">台湾の半導体チップファンドリー会社</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ ソフトウェア</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                102銘柄 (4↑/98↓) ・ 売買代金合計 11.8兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -3.29%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -3.48%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>MSFT</strong></span>
+                    <span class="stock-name">マイクロソフト</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.56%</span>
+                    <span class="stock-tv">1.9兆円</span>
+                  </div>
+                  <div class="stock-industry">[ソフトウェア]</div>
+                  <div class="stock-desc">コンピュータに搭載されるOS、各種ソフトウエア製品の開発、製造</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>ORCL</strong></span>
+                    <span class="stock-name">オラクル</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-2.61%</span>
+                    <span class="stock-tv">5592億円</span>
+                  </div>
+                  <div class="stock-industry">[ソフトウェア]</div>
+                  <div class="stock-desc">企業向けソフトウェア、ハードウェアサービスの提供</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>PLTR</strong></span>
+                    <span class="stock-name">パランティア・テクノロジーズ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-4.00%</span>
+                    <span class="stock-tv">5297億円</span>
+                  </div>
+                  <div class="stock-industry">[ソフトウェア]</div>
+                  <div class="stock-desc">ビッグデータ分析を専門に行う米国の企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>ADBE</strong></span>
+                    <span class="stock-name">アドビ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.97%</span>
+                    <span class="stock-tv">5104億円</span>
+                  </div>
+                  <div class="stock-industry">[ソフトウェア]</div>
+                  <div class="stock-desc">AdobeReader等の一連のソフトウェア・サービスの提供</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>PANW</strong></span>
+                    <span class="stock-name">パロ・アルト・ネットワークス</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.67%</span>
+                    <span class="stock-tv">4775億円</span>
+                  </div>
+                  <div class="stock-industry">[ソフトウェア]</div>
+                  <div class="stock-desc">革新的なプラットフォームを備えたネットワーク・セキュリティを提供</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ ハードウェア・電子機器</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                41銘柄 (0↑/41↓) ・ 売買代金合計 7.9兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -4.28%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -4.91%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>AAPL</strong></span>
+                    <span class="stock-name">アップル</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.08%</span>
+                    <span class="stock-tv">2.2兆円</span>
+                  </div>
+                  <div class="stock-industry">[ハードウェア]</div>
+                  <div class="stock-desc">iPhoneなどデジタル家電製品の開発・販売</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>SNDK</strong></span>
+                    <span class="stock-name">サンディスク</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-8.55%</span>
+                    <span class="stock-tv">1.4兆円</span>
+                  </div>
+                  <div class="stock-industry">[ハードウェア]</div>
+                  <div class="stock-desc">メモリカード、USBフラッシュドライブ等を提供する企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>CSCO</strong></span>
+                    <span class="stock-name">シスコ・システムズ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.72%</span>
+                    <span class="stock-tv">5271億円</span>
+                  </div>
+                  <div class="stock-industry">[ハードウェア]</div>
+                  <div class="stock-desc">インターネット・プロトコル（ＩＰ）ベースのネットワークなどの設計、製造、販売</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>DELL</strong></span>
+                    <span class="stock-name">デル・テクノロジーズ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.79%</span>
+                    <span class="stock-tv">3577億円</span>
+                  </div>
+                  <div class="stock-industry">[ハードウェア]</div>
+                  <div class="stock-desc">サーバー・ネットワーク関連の情報科学技術の提供</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>STX</strong></span>
+                    <span class="stock-name">シーゲイト・テクノロジー・ホールディ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.20%</span>
+                    <span class="stock-tv">3367億円</span>
+                  </div>
+                  <div class="stock-industry">[ハードウェア]</div>
+                  <div class="stock-desc">電子データストレージソリューションズのプロバイダー</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ インターネット・デジタルメディア</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                14銘柄 (2↑/12↓) ・ 売買代金合計 5.1兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -2.27%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -2.67%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>META</strong></span>
+                    <span class="stock-name">メタ・プラットフォームズ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.28%</span>
+                    <span class="stock-tv">1.6兆円</span>
+                  </div>
+                  <div class="stock-industry">[双方向型メディア]</div>
+                  <div class="stock-desc">世界最大のＳＮＳサイト「フェイスブック」を運営</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>GOOGL</strong></span>
+                    <span class="stock-name">アルファベット</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.74%</span>
+                    <span class="stock-tv">1.5兆円</span>
+                  </div>
+                  <div class="stock-industry">[双方向型メディア]</div>
+                  <div class="stock-desc">検索プラットフォーム他、ソフト、ハード製品で幅広い分野に取組む。2015年10月よりグーグルから社名変更。</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>GOOG</strong></span>
+                    <span class="stock-name">アルファベット</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.68%</span>
+                    <span class="stock-tv">1.1兆円</span>
+                  </div>
+                  <div class="stock-industry">[双方向型メディア]</div>
+                  <div class="stock-desc">検索プラットフォーム他、ソフト、ハード製品で幅広い分野に取組む。2015年10月よりグーグルから社名変更。</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>NBIS</strong></span>
+                    <span class="stock-name">ネビウス・グループ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-9.87%</span>
+                    <span class="stock-tv">3589億円</span>
+                  </div>
+                  <div class="stock-industry">[双方向型メディア]</div>
+                  <div class="stock-desc">世界各地のAI開発者を対象にインフラとサービスの提供に従事するオランダの企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>RBLX</strong></span>
+                    <span class="stock-name">ロブロックス</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.54%</span>
+                    <span class="stock-tv">1425億円</span>
+                  </div>
+                  <div class="stock-industry">[双方向型メディア]</div>
+                  <div class="stock-desc">独自エンジン「Roblox Studio」より独自のゲーム作成用のプラットフォームを提供している会社</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 小売</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                49銘柄 (5↑/44↓) ・ 売買代金合計 4.9兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -2.17%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -2.69%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>AMZN</strong></span>
+                    <span class="stock-name">アマゾン・ドット・コム</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-2.97%</span>
+                    <span class="stock-tv">1.4兆円</span>
+                  </div>
+                  <div class="stock-industry">[小売（景気循環）]</div>
+                  <div class="stock-desc">商品選別、価格、利便性に重点を置いた商品をウェブサイトを通じて消費者に提供</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>COST</strong></span>
+                    <span class="stock-name">コストコ・ホールセール</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.38%</span>
+                    <span class="stock-tv">4614億円</span>
+                  </div>
+                  <div class="stock-industry">[小売（景気非連動）]</div>
+                  <div class="stock-desc">会員制倉庫型店舗チェーンを経営</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>WMT</strong></span>
+                    <span class="stock-name">ウォルマート</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.27%</span>
+                    <span class="stock-tv">3854億円</span>
+                  </div>
+                  <div class="stock-industry">[小売（景気非連動）]</div>
+                  <div class="stock-desc">複数形態の小売店チェーンを展開する企業グループ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>HD</strong></span>
+                    <span class="stock-name">ホーム・デポ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.56%</span>
+                    <span class="stock-tv">2102億円</span>
+                  </div>
+                  <div class="stock-industry">[小売（景気循環）]</div>
+                  <div class="stock-desc">住宅リフォーム用品小売大手</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>TJX</strong></span>
+                    <span class="stock-name">ティー・ジェイ・エックス</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.34%</span>
+                    <span class="stock-tv">1546億円</span>
+                  </div>
+                  <div class="stock-industry">[小売（景気循環）]</div>
+                  <div class="stock-desc">低価格の衣料品やホームファッションの小売店</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 医療機器・サービス</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                68銘柄 (9↑/59↓) ・ 売買代金合計 3.8兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -2.44%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -2.85%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>UNH</strong></span>
+                    <span class="stock-name">ユナイテッドヘルス・グループ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.80%</span>
+                    <span class="stock-tv">4262億円</span>
+                  </div>
+                  <div class="stock-industry">[医療保険]</div>
+                  <div class="stock-desc">世界中で事業を展開する医療保険会社</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>TMO</strong></span>
+                    <span class="stock-name">サーモ・フィッシャー・サイエンティフ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.23%</span>
+                    <span class="stock-tv">2361億円</span>
+                  </div>
+                  <div class="stock-industry">[医療診断・研究]</div>
+                  <div class="stock-desc">分析機器、研究装置、ソフトウェア、サービス、消耗品、試薬、化学薬品、必要品を販売</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>HUM</strong></span>
+                    <span class="stock-name">ヒューマナ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.29%</span>
+                    <span class="stock-tv">1469億円</span>
+                  </div>
+                  <div class="stock-industry">[医療保険]</div>
+                  <div class="stock-desc">雇用者グループ、政府福利プログラム、個人向け医療、追加給付商品</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>ISRG</strong></span>
+                    <span class="stock-name">インテュイティブ・サージカル</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-4.12%</span>
+                    <span class="stock-tv">1400億円</span>
+                  </div>
+                  <div class="stock-industry">[医療機器・器械]</div>
+                  <div class="stock-desc">手術用付属品の製造販売</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>MDT</strong></span>
+                    <span class="stock-name">メドトロニック</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.38%</span>
+                    <span class="stock-tv">1313億円</span>
+                  </div>
+                  <div class="stock-industry">[医療機器・器械]</div>
+                  <div class="stock-desc">鎮痛、健康回復、及び寿命延長に関連する医療技術を提供</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 銀行・金融</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                48銘柄 (0↑/48↓) ・ 売買代金合計 3.8兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -2.85%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -3.16%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>JPM</strong></span>
+                    <span class="stock-name">JPモルガン・チェース</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.04%</span>
+                    <span class="stock-tv">4456億円</span>
+                  </div>
+                  <div class="stock-industry">[銀行]</div>
+                  <div class="stock-desc">世界的な金融サービス会社、銀行</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>BAC</strong></span>
+                    <span class="stock-name">バンク・オブ・アメリカ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-2.41%</span>
+                    <span class="stock-tv">3718億円</span>
+                  </div>
+                  <div class="stock-industry">[銀行]</div>
+                  <div class="stock-desc">子会社を通じて銀行およびノンバンクの金融サービスと商品を提供する持株会社</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>V</strong></span>
+                    <span class="stock-name">ビザ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-2.09%</span>
+                    <span class="stock-tv">3263億円</span>
+                  </div>
+                  <div class="stock-industry">[クレジットカード・貸金業]</div>
+                  <div class="stock-desc">２００以上の国と地域でビジネスを展開する決済技術企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>COF</strong></span>
+                    <span class="stock-name">キャピタル・ワン・ファイナンシャル</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-2.11%</span>
+                    <span class="stock-tv">2435億円</span>
+                  </div>
+                  <div class="stock-industry">[クレジットカード・貸金業]</div>
+                  <div class="stock-desc">金融サービス企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>C</strong></span>
+                    <span class="stock-name">シティグループ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.16%</span>
+                    <span class="stock-tv">2293億円</span>
+                  </div>
+                  <div class="stock-industry">[銀行]</div>
+                  <div class="stock-desc">消費者金融、クレジット・カード、コーポレート・バンキング、投資銀行等を提供</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 産業機械</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                49銘柄 (1↑/48↓) ・ 売買代金合計 3.5兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -5.13%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -2.32%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>GEV</strong></span>
+                    <span class="stock-name">GEベルノバ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.71%</span>
+                    <span class="stock-tv">4525億円</span>
+                  </div>
+                  <div class="stock-industry">[工業製品]</div>
+                  <div class="stock-desc">電力システムの発電・送電・貯蔵などのサービスを提供する米国の企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>CAT</strong></span>
+                    <span class="stock-name">キャタピラー</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-7.77%</span>
+                    <span class="stock-tv">4284億円</span>
+                  </div>
+                  <div class="stock-industry">[農業・建設機械]</div>
+                  <div class="stock-desc">建設・採掘機械、ディーゼル・天然ガスエンジン及びディーゼル電気機関車を製造</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>BE</strong></span>
+                    <span class="stock-name">ブルーム・エネルギー</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.86%</span>
+                    <span class="stock-tv">3450億円</span>
+                  </div>
+                  <div class="stock-industry">[工業製品]</div>
+                  <div class="stock-desc">効率的で、クリーンな燃料電池発電システムを製造</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>VRT</strong></span>
+                    <span class="stock-name">バーティブ・ホールディングス</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-7.87%</span>
+                    <span class="stock-tv">1668億円</span>
+                  </div>
+                  <div class="stock-industry">[工業製品]</div>
+                  <div class="stock-desc">データセンターなどに電力設備、冷却管理などのサービスを提供する米国の企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>ETN</strong></span>
+                    <span class="stock-name">イートン・コーポレーション</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-4.94%</span>
+                    <span class="stock-tv">1304億円</span>
+                  </div>
+                  <div class="stock-industry">[工業製品]</div>
+                  <div class="stock-desc">世界的な規模で事業を行う電力管理会社</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 証券・資産運用</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                51銘柄 (0↑/51↓) ・ 売買代金合計 3.3兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -3.62%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 -4.58%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>GS</strong></span>
+                    <span class="stock-name">ゴールドマン・サックス・グループ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.13%</span>
+                    <span class="stock-tv">2769億円</span>
+                  </div>
+                  <div class="stock-industry">[資本市場]</div>
+                  <div class="stock-desc">投資銀行、証券事業、投資管理事業を行う世界的な銀行持株会社</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>HOOD</strong></span>
+                    <span class="stock-name">ロビンフッド・マーケッツ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.93%</span>
+                    <span class="stock-tv">2130億円</span>
+                  </div>
+                  <div class="stock-industry">[資本市場]</div>
+                  <div class="stock-desc">株式および暗号資産などの取引サービスを提供する米国の企業</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>SCHW</strong></span>
+                    <span class="stock-name">チャールズ・シュワブ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.02%</span>
+                    <span class="stock-tv">1969億円</span>
+                  </div>
+                  <div class="stock-industry">[資本市場]</div>
+                  <div class="stock-desc">証券仲介業、銀行業等金融サービスを提供する貯蓄貸付持株会社。</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>MS</strong></span>
+                    <span class="stock-name">モルガン・スタンレー</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-3.60%</span>
+                    <span class="stock-tv">1807億円</span>
+                  </div>
+                  <div class="stock-industry">[資本市場]</div>
+                  <div class="stock-desc">企業、政府機関、金融機関、個人など、幅広い顧客層に各種金融商品を提供</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>COIN</strong></span>
+                    <span class="stock-name">コインベース・グローバル</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-6.33%</span>
+                    <span class="stock-tv">1571億円</span>
+                  </div>
+                  <div class="stock-industry">[資本市場]</div>
+                  <div class="stock-desc">ビットコインなどの仮想通貨の取引所を運営する米国の企業</div>
+                </div></div>
+        </div><div class="card card-bear" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▼ 自動車</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                18銘柄 (7↑/11↓) ・ 売買代金合計 3.0兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--blue-text);font-weight:700;font-size:15px;">時価総額加重 -0.66%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +0.29%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>TSLA</strong></span>
+                    <span class="stock-name">テスラ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.33%</span>
+                    <span class="stock-tv">1.8兆円</span>
+                  </div>
+                  <div class="stock-industry">[自動車・車両]</div>
+                  <div class="stock-desc">高性能の電気自動車と高度な電気自動車用の動力駆動装置部品を設計、開発、製造、販売</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>MOD</strong></span>
+                    <span class="stock-name">モデクサス・ソリューションズ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.80%</span>
+                    <span class="stock-tv">3660億円</span>
+                  </div>
+                  <div class="stock-industry">[自動車・車両]</div>
+                  <div class="stock-desc">加熱および冷却の技術とソリューションをもたらす熱管理システム及びコンポーネントを提供</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>AZO</strong></span>
+                    <span class="stock-name">オートゾーン</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.65%</span>
+                    <span class="stock-tv">1674億円</span>
+                  </div>
+                  <div class="stock-industry">[自動車・車両]</div>
+                  <div class="stock-desc">米国で自動車用交換部品や付属品の小売および流通を手掛ける</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>GM</strong></span>
+                    <span class="stock-name">ゼネラル・モーターズ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.62%</span>
+                    <span class="stock-tv">927億円</span>
+                  </div>
+                  <div class="stock-industry">[自動車・車両]</div>
+                  <div class="stock-desc">自動車、トラックを世界規模で行う</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>ORLY</strong></span>
+                    <span class="stock-name">オライリー・オートモティブ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.21%</span>
+                    <span class="stock-tv">833億円</span>
+                  </div>
+                  <div class="stock-industry">[自動車・車両]</div>
+                  <div class="stock-desc">自動車のアフターサービス用部品を扱う専門小売店展開</div>
+                </div></div>
+        </div>
+    </div>
+    <div class="subsection">
+      <h3 class="subsection-title">🇯🇵 日本セクター資金フロー（12/10 終値）</h3>
+      <div class="sector-label" style="color:var(--text2);">売買代金ランキング TOP10（▲=加重平均+ 資金流入 ▼=加重平均- 資金流出）</div>
+      <div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 半導体</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                69銘柄 (53↑/14↓) ・ 売買代金合計 3.1兆円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +1.22%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +1.07%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>285A</strong></span>
+                    <span class="stock-name">キオクシアホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.59%</span>
+                    <span class="stock-tv">1.5兆円</span>
+                  </div>
+                  <div class="stock-industry">[半導体メモリ、NAND型フラッシュメモリ、SSD]</div>
+                  <div class="stock-desc">半導体（メモリー）メーカー。フラッシュメモリのパイオニアとしてNAND型フラッシュメモリ、USBフラッシュメモリ、ストレージクラスメモリ、ストレージ製品のSSD、SDメモリカードの製造・販売。（旧）東芝メモリ、フラッシュメモリはサムスン電子</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6857</strong></span>
+                    <span class="stock-name">アドバンテスト</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.95%</span>
+                    <span class="stock-tv">5301億円</span>
+                  </div>
+                  <div class="stock-industry">[検査・分析機器、半導体検査装置]</div>
+                  <div class="stock-desc">半導体試験装置の大手メーカー。半導体デバイス・部品テストシステム（SoCテスタ、メモリ・テスタ）、メカトロニクス機器（テスト・ハンドラ、デバイス・インタフェース、ナノテクノロジー製品）の製造販売。半導体テスタ（SoCテスタ、メモリ・テスタ）</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6920</strong></span>
+                    <span class="stock-name">レーザーテック</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.20%</span>
+                    <span class="stock-tv">2123億円</span>
+                  </div>
+                  <div class="stock-industry">[半導体検査装置]</div>
+                  <div class="stock-desc">半導体検査装置メーカー。半導体検査装置（マスクブランクス製造・ウェハ製造・マスク作成・デバイス製造工程におけるフォトマスクやウェハの欠陥検査装置）、FPDフォトマスク欠陥検査装置の製造・販売。半導体用マスク検査装置の世界トップメーカー（ファ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8035</strong></span>
+                    <span class="stock-name">東京エレクトロン</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.66%</span>
+                    <span class="stock-tv">1953億円</span>
+                  </div>
+                  <div class="stock-industry">[半導体製造装置]</div>
+                  <div class="stock-desc">半導体製造装置の大手メーカー。CVD装置、エッチング装置、洗浄装置など微細加工プロセス向け装置を製造。世界市場で高いシェアを持ち、先端半導体製造に不可欠なプロセス技術を提供。</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>4062</strong></span>
+                    <span class="stock-name">イビデン</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.55%</span>
+                    <span class="stock-tv">1716億円</span>
+                  </div>
+                  <div class="stock-industry">[インテルサプライヤー]</div>
+                  <div class="stock-desc">電子部品メーカー。電子製品（MPU・GPU向けICパッケージ基板、マザーボード・プリント配線板）、セラミック製品（自動車排気系部品、脱硝触媒、特殊炭素製品、セラミックファイバー）、建材の製造販売。ICパッケージ用基板、ディーゼル車黒煙除去フ</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 電子部品</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                47銘柄 (39↑/7↓) ・ 売買代金合計 5162億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +0.42%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +0.59%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6976</strong></span>
+                    <span class="stock-name">太陽誘電</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.44%</span>
+                    <span class="stock-tv">1652億円</span>
+                  </div>
+                  <div class="stock-industry">[コンデンサー]</div>
+                  <div class="stock-desc">電子部品メーカー。積層セラミックコンデンサを中核に、フェライト製品・応用製品（インダクタ、ノイズ対策部品）、複合デバイス（通信用デバイス/FBAR・SAW、回路モジュール）等の電子部品の製造・販売。主力製品は粉体微細化技術を基盤に誘電体セラ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6981</strong></span>
+                    <span class="stock-name">村田製作所</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.06%</span>
+                    <span class="stock-tv">987億円</span>
+                  </div>
+                  <div class="stock-industry">[電子機器・部品大手、コンデンサー]</div>
+                  <div class="stock-desc">大手電子部品メーカー。ファンクショナルセラミックスをベースにコンポーネント（コンデンサ 、インダクタ・EMIフィルタ）、モジュール（高周波・通信、リチウムイオン二次電池）、センサの製造・販売。通信、モビリティ、家電、産業、環境、ウェルネス領</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6758</strong></span>
+                    <span class="stock-name">ソニーグループ</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.95%</span>
+                    <span class="stock-tv">760億円</span>
+                  </div>
+                  <div class="stock-industry">[家電メーカー]</div>
+                  <div class="stock-desc">世界的なエレクトロニクス＆エンタメ企業。エレクトロニクス（半導体・電子デバイス、モバイル、家電・音響・カメラ）、エンターテインメント（家庭用ゲーム機、ゲームソフト、映画、音楽）分野でグローバル展開。ゲーム＆ネットワークサービス、音楽、映画、</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6861</strong></span>
+                    <span class="stock-name">キーエンス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.69%</span>
+                    <span class="stock-tv">325億円</span>
+                  </div>
+                  <div class="stock-industry">[センサー]</div>
+                  <div class="stock-desc">世界的なFAセンサ・制御機器メーカー（ファブレス）。生産現場の生産性・品質・安全性向上や工程改善・自動化のための各種センサ、制御・計測、画像処理、解析・光学機器、ビジネス情報機器の製造・販売。主力の産業用センサや画像処理システム、測定器、セ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6752</strong></span>
+                    <span class="stock-name">パナソニックホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.63%</span>
+                    <span class="stock-tv">245億円</span>
+                  </div>
+                  <div class="stock-industry">[家電メーカー]</div>
+                  <div class="stock-desc">国内トップの総合エレクトロニクスメーカー。個人向け電化製品・電気機械器具・住宅関連から、産業向け電子デバイス・電子材料、FA機器・情報通信機器、車載電池・蓄電システムに至る製品の開発・生産・販売。くらし、コネクト、インダストリー、エナジーの</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 証券・資産運用</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                25銘柄 (17↑/7↓) ・ 売買代金合計 4029億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +4.08%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +0.60%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>9984</strong></span>
+                    <span class="stock-name">ソフトバンクグループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+4.79%</span>
+                    <span class="stock-tv">3305億円</span>
+                  </div>
+                  <div class="stock-industry">[投資]</div>
+                  <div class="stock-desc">世界を代表するIT投資会社。情報革命（AI革命）の資本家として、NAV（時価純資産）を価値尺度に世界の有力企業（AI、モバイルインターネット、半導体、通信）に投資、グローバルな技術革新を牽引。ソフトバンク・ビジョン・ファンド事業（ユニコーン</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>4307</strong></span>
+                    <span class="stock-name">野村総合研究所</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.03%</span>
+                    <span class="stock-tv">183億円</span>
+                  </div>
+                  <div class="stock-industry">[大手Sier、金融・証券システム]</div>
+                  <div class="stock-desc">国内有数の経済総合シンクタンク＆大手SI会社、通称NRI。コンサルティング（経営・戦略、政策提言、業務改革、CIT、BIT）、金融IT・産業IT（流通・製造）ソリューション、IT基盤サービスを提供。未来創発企業を標榜、業務ノウハウ・大規模シ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8604</strong></span>
+                    <span class="stock-name">野村ホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.08%</span>
+                    <span class="stock-tv">146億円</span>
+                  </div>
+                  <div class="stock-industry">[証券]</div>
+                  <div class="stock-desc">国内証券最大手の野村証券を中核とする投資銀行・証券持株会社。世界の主要な金融・資本市場で証券業を中核とする投資・金融サービスの提供、個人・機関投資家・法人顧客の資金調達・資産運用を総合的に支援。アジアに立脚したグローバル金融サービス・グルー</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8473</strong></span>
+                    <span class="stock-name">SBIホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.04%</span>
+                    <span class="stock-tv">77億円</span>
+                  </div>
+                  <div class="stock-industry">[ネット証券、投資、ネット投資]</div>
+                  <div class="stock-desc">総合金融サービスグループ、ネット証券最大手。オンライン証券・銀行・保険の金融サービスをコアビジネスに資産運用・投資・暗号資産へと金融テクノロジーの融合による金融商品サービスを提供。金融サービス（証券・銀行・保険・住宅ローン・PTS/私設取引</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8601</strong></span>
+                    <span class="stock-name">大和証券グループ本社</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.06%</span>
+                    <span class="stock-tv">72億円</span>
+                  </div>
+                  <div class="stock-industry">[証券]</div>
+                  <div class="stock-desc">国内2位、アジア有数の総合証券会社。資産管理・運用を中核とするウェルスマネジメント（証券）、アセット・マネジメント（運用、不動産）、グローバル・マーケッツ＆インベストメント・バンキング事業を営む。有価証券・デリバティブ商品の売買と委託の媒介</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 銀行・金融</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                73銘柄 (53↑/17↓) ・ 売買代金合計 3672億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +0.72%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +0.65%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8306</strong></span>
+                    <span class="stock-name">三菱UFJフィナンシャル・グループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.54%</span>
+                    <span class="stock-tv">950億円</span>
+                  </div>
+                  <div class="stock-industry">[大手銀行]</div>
+                  <div class="stock-desc">三菱UFJ銀行、三菱UFJ信託銀行を中核とする国内最大の金融グループ。銀行業務、信託銀行業務、証券業務を中心に、クレジットカード・貸金業務、リース業務、資産運用・投資運用業務等を展開。リテール・デジタル、法人・ウェルスマネジメント、コーポレ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8316</strong></span>
+                    <span class="stock-name">三井住友フィナンシャルグループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.46%</span>
+                    <span class="stock-tv">509億円</span>
+                  </div>
+                  <div class="stock-industry">[大手銀行]</div>
+                  <div class="stock-desc">三井住友銀行を中核とする大手金融（SMBC）グループ。銀行業務を中心に、リース業務、証券業務、コンシューマーファイナンス業務、資産運用業務、システム開発・情報処理業務などの金融サービスを展開。リテール事業、ホールセール事業、グローバル事業、</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8411</strong></span>
+                    <span class="stock-name">みずほフィナンシャルグループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.80%</span>
+                    <span class="stock-tv">494億円</span>
+                  </div>
+                  <div class="stock-industry">[大手銀行]</div>
+                  <div class="stock-desc">日本を代表する大手金融グループ。銀行業務、信託業務、証券業務を中核に、シンクタンク、アセットマネジメント、リース、コンサルティング等の金融サービスをカンパニー制に基づきグローバル事業展開。カンパニー（リテール・事業法人、コーポレート＆インベ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8308</strong></span>
+                    <span class="stock-name">りそなホールディングス</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.25%</span>
+                    <span class="stock-tv">319億円</span>
+                  </div>
+                  <div class="stock-industry">[大手銀行]</div>
+                  <div class="stock-desc">りそな銀行を中核に、埼玉りそな銀行、関西みらい銀行、みなと銀行から構成される金融グループ。銀行・信託業務のほか、クレジットカード・VC・ファクタリング・信用保証・投資運用業務等の金融サービス。旧銀行（大和銀行、近畿大阪銀行、奈良銀行、あさひ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8309</strong></span>
+                    <span class="stock-name">三井住友トラストグループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+3.72%</span>
+                    <span class="stock-tv">245億円</span>
+                  </div>
+                  <div class="stock-industry">[信託銀行]</div>
+                  <div class="stock-desc">三井住友信託銀行を中核とする金融持株会社。信託銀行業務の個人・法人向け金融ソリューション、法人アセットマネジメント、証券代行、不動産、受託（年金・資産運用・資産管理）などの金融サービスを提供。個人向け（資産運用や相続承継、不動産など財産管理</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ ハードウェア・電子機器</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                27銘柄 (22↑/5↓) ・ 売買代金合計 3486億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +0.76%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +1.03%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6981</strong></span>
+                    <span class="stock-name">村田製作所</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.06%</span>
+                    <span class="stock-tv">987億円</span>
+                  </div>
+                  <div class="stock-industry">[電子機器・部品大手、コンデンサー]</div>
+                  <div class="stock-desc">大手電子部品メーカー。ファンクショナルセラミックスをベースにコンポーネント（コンデンサ 、インダクタ・EMIフィルタ）、モジュール（高周波・通信、リチウムイオン二次電池）、センサの製造・販売。通信、モビリティ、家電、産業、環境、ウェルネス領</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6501</strong></span>
+                    <span class="stock-name">日立製作所</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.56%</span>
+                    <span class="stock-tv">633億円</span>
+                  </div>
+                  <div class="stock-industry">[総合電機、家電メーカー、原子力]</div>
+                  <div class="stock-desc">日本最大クラスのデジタル＆電機・重電メーカー。各業界の有力上場企業を傘下に抱えるコングロマリットからIT・エネルギー・社会インフラを中心とした事業体へとグループ事業再編。ITで高度化された社会インフラ「社会イノベーション」・IoTサービスの</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6701</strong></span>
+                    <span class="stock-name">日本電気</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.07%</span>
+                    <span class="stock-tv">414億円</span>
+                  </div>
+                  <div class="stock-industry">[サーバー・汎用機、電話通信機器]</div>
+                  <div class="stock-desc">日本を代表するICT総合企業。ITとネットワーク（AI・ビッグデータ・DX・クラウド・SDN・パブリックセーフティ）を基盤に、社会・公共・企業・産業システムとテクノロジーにより社会ビジネスを牽引。ITサービス（SI、アウトソーシング・クラウ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6702</strong></span>
+                    <span class="stock-name">富士通</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.22%</span>
+                    <span class="stock-tv">335億円</span>
+                  </div>
+                  <div class="stock-industry">[サーバー・汎用機、電話通信機器]</div>
+                  <div class="stock-desc">世界有数のDX総合企業。SI・AI・クラウド・モバイル・ネットワーク・セキュリティ分野で通信、コンピューター、ソフトウェア、電子デバイスの最先端テクノロジーによるICTソリューションビジネスを展開。情報処理分野のパイオニアとして現在に至るま</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6503</strong></span>
+                    <span class="stock-name">三菱電機</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.29%</span>
+                    <span class="stock-tv">253億円</span>
+                  </div>
+                  <div class="stock-industry">[総合電機]</div>
+                  <div class="stock-desc">大手総合電機メーカー。三菱グループ/電機分野の中核企業として重電システムから産業メカトロニクス、防衛電子機器、人工衛星、情報通信システム、電子デバイス、家庭電器まで電機・電子機器を供給。インフラ（社会・電力・防衛・宇宙システム）、インダスト</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ メディア・エンタメ</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                30銘柄 (24↑/5↓) ・ 売買代金合計 2706億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +1.69%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +1.52%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7974</strong></span>
+                    <span class="stock-name">任天堂</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.53%</span>
+                    <span class="stock-tv">1578億円</span>
+                  </div>
+                  <div class="stock-industry">[ゲームソフト開発、オンラインゲーム]</div>
+                  <div class="stock-desc">家庭用ゲーム機＆ソフトの世界的メーカー。家庭用ゲーム機「Nintendo Switch」、携帯型ゲーム機「Switch Lite」の開発・製造・販売、専用ゲーム機・スマホ向けゲームソフトの開発・販売。家庭用ゲーム機で世界を席巻（家庭用ゲーム</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>9766</strong></span>
+                    <span class="stock-name">コナミグループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.44%</span>
+                    <span class="stock-tv">212億円</span>
+                  </div>
+                  <div class="stock-industry">[ゲームソフト開発]</div>
+                  <div class="stock-desc">大手エンタテインメント会社。デジタルエンタテインメント（モバイル＆家庭用ゲーム）を中核に、スポーツ（クラブ、スクール運営）、ゲーミング＆システム（カジノ機器）、アミューズメント（マシン）の4事業。マルチデバイス・マルチゲームデザインによるデ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7832</strong></span>
+                    <span class="stock-name">バンダイナムコホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.46%</span>
+                    <span class="stock-tv">186億円</span>
+                  </div>
+                  <div class="stock-industry">[ゲームソフト開発、アミューズメント施設、おもちゃ]</div>
+                  <div class="stock-desc">大手エンターテインメント会社、玩具の最大手。多数の有名キャラクター（IP）をベースに玩具・ゲームソフト・遊技機・ネットワークコンテンツ・映像音楽作品の制作・販売、アミューズメント機器＆施設運営。デジタル（ネットワークコンテンツ、家庭用ゲーム</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>9697</strong></span>
+                    <span class="stock-name">カプコン</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.63%</span>
+                    <span class="stock-tv">116億円</span>
+                  </div>
+                  <div class="stock-industry">[ゲームソフト開発]</div>
+                  <div class="stock-desc">日本を代表する大手ゲームソフト会社。「ストリートファイター」「バイオハザード」等の世界的なコンシューマーゲーム（家庭用ゲーム機、PC、モバイル）の開発・販売、アミューズメント施設運営と機器販売。デジタルコンテンツ（アクションやアドベンチャー</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8136</strong></span>
+                    <span class="stock-name">サンリオ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.63%</span>
+                    <span class="stock-tv">106億円</span>
+                  </div>
+                  <div class="stock-industry">[おもちゃ]</div>
+                  <div class="stock-desc">世界的なキャラクターコンテンツメーカー。「ハローキティ」に代表されるキャラクターをべースにソーシャル・コミュニケーションビジネス（グッズ・玩具・食品・カード・ギフト商品販売、ライセンス）を展開。物販（リテール・ECビジネス、コンシューマビジ</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 自動車</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                56銘柄 (47↑/9↓) ・ 売買代金合計 2551億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +0.69%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +0.87%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7203</strong></span>
+                    <span class="stock-name">トヨタ自動車</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.15%</span>
+                    <span class="stock-tv">464億円</span>
+                  </div>
+                  <div class="stock-industry">[大手自動車]</div>
+                  <div class="stock-desc">世界トップのモビリティカンパニー（世界トップの販売台数）。トヨタグループの中核として自動車産業を牽引、現地生産を基盤にコンパクト・セダン・SUV・スポーツ・ワゴン・商用車・トラック等の製造・販売。世界No1の自動車グループ（デンソー・豊田自</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>5802</strong></span>
+                    <span class="stock-name">住友電気工業</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.74%</span>
+                    <span class="stock-tv">317億円</span>
+                  </div>
+                  <div class="stock-industry">[電線・ケーブル]</div>
+                  <div class="stock-desc">国内最大手の非鉄金属メーカー。自動車（ワイヤーハーネス、電装部品）、情報通信（光・通信ケーブル、電子デバイス）、エレクトロニクス（電子ワイヤー、FPC）、環境・エネルギー（電線）、産業素材の5事業。「モビリティ」「エネルギー」「コミュニケー</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7267</strong></span>
+                    <span class="stock-name">本田技研工業</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.00%</span>
+                    <span class="stock-tv">197億円</span>
+                  </div>
+                  <div class="stock-industry">[大手自動車、二輪車メーカー]</div>
+                  <div class="stock-desc">国際的な自動車メーカー、自動車世界9位・オートバイ世界1位。世界各地の生産・販売ネットワークにより四輪車・二輪車のグローバル供給を中核に、船外機・小型ジェット機・パワープロダクツなど多角的な事業展開。主要車種は「N BOX」「シビック」「ヴ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>5108</strong></span>
+                    <span class="stock-name">ブリヂストン</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.99%</span>
+                    <span class="stock-tv">143億円</span>
+                  </div>
+                  <div class="stock-industry">[タイヤ、自転車]</div>
+                  <div class="stock-desc">世界トップのタイヤメーカー。新車・補修用タイヤ（乗用車用、トラック・バス用、二輪車用、航空機用、建設・鉱山車両用、農業機械用）、チューブ・ホイール・タイヤ関連用品・リトレッド材料の製造販売。世界150以上の生産・開発・事業拠点（海外売上は約</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6902</strong></span>
+                    <span class="stock-name">デンソー</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.66%</span>
+                    <span class="stock-tv">110億円</span>
+                  </div>
+                  <div class="stock-industry">[自動車部品(トヨタ系)]</div>
+                  <div class="stock-desc">世界2位の大手自動車部品サプライヤー、トヨタグループ。世界を代表する自動車市場メーカーを顧客にパワートレイン機器、エレクトリフィケーション、モビリティエレクトロニクス、サーマルシステムを供給。社員15万人以上、売上7兆円超、世界35の国・地</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 電気設備・インフラ機器</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                11銘柄 (10↑/1↓) ・ 売買代金合計 2532億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +1.57%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +2.92%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>5803</strong></span>
+                    <span class="stock-name">フジクラ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.17%</span>
+                    <span class="stock-tv">1524億円</span>
+                  </div>
+                  <div class="stock-industry">[電線・ケーブル]</div>
+                  <div class="stock-desc">非鉄金属メーカー。情報通信（光ファイバ、光ケーブル、光・通信部品）、エレクトロニクス（電子ワイヤ、プリント配線板、HDD部品）、自動車（電装品、自動車EDS）、エネルギー（電力ケーブル）の事業。住友電工・古河電工と並ぶ国内大手電線メーカー。</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>5801</strong></span>
+                    <span class="stock-name">古河電気工業</span>
+                    <span style="color:var(--red-text);font-weight:600;">+3.76%</span>
+                    <span class="stock-tv">923億円</span>
+                  </div>
+                  <div class="stock-industry">[電線・ケーブル]</div>
+                  <div class="stock-desc">古河グループ中核の大手非鉄金属メーカー。メタル、ポリマ、フォトニクス、高周波の4技術を核に、情報通信、エネルギーインフラ、自動車部品、電装エレクトロニクス材料、機能製品分野で製品を供給。インフラ（情報通信システム商品、光ファイバ、エネルギー</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>5805</strong></span>
+                    <span class="stock-name">SWCC</span>
+                    <span style="color:var(--red-text);font-weight:600;">+3.22%</span>
+                    <span class="stock-tv">21億円</span>
+                  </div>
+                  <div class="stock-industry">[電線・ケーブル]</div>
+                  <div class="stock-desc">電線メーカー、電線業界大手6社の1社、（旧）昭和電線HD。電力・通信インフラ〜精密デバイス製品（電線、光ファイバ、電力ケーブル、巻線、通信ケーブル、超電導線材、熱電変換素子、精密デバイス）の製造販売。エネルギー・インフラ（電線・電力ケーブル</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6961</strong></span>
+                    <span class="stock-name">エンプラス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+3.47%</span>
+                    <span class="stock-tv">17億円</span>
+                  </div>
+                  <div class="stock-industry">[産業電気・電子機器]</div>
+                  <div class="stock-desc">精密プラスチックメーカー。エンジニアリングプラスチックと複合材料によるエンプラ（メカニクスデバイス、高精度ギア）、半導体機器（ICテスト用・検査用ソケット）、オプト（光学デバイス）製品の製造販売。Semiconductor（ICテスト用ソケ</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>6744</strong></span>
+                    <span class="stock-name">能美防災</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.64%</span>
+                    <span class="stock-tv">14億円</span>
+                  </div>
+                  <div class="stock-industry">[防災機器]</div>
+                  <div class="stock-desc">国内最大手の防災設備メーカー、セコムの子会社。火災報知設備・消火設備（感知器、警報設備、消火器、住宅用火災警報器）機器の製造販売、防災システム（ビル・トンネル・船舶・プラント向け）提供。ビル地下街防災、住宅防災（自動火災警報器・ホームスプリ</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ インターネット・デジタルメディア</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                31銘柄 (21↑/10↓) ・ 売買代金合計 2489億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +2.00%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +1.08%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7974</strong></span>
+                    <span class="stock-name">任天堂</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.53%</span>
+                    <span class="stock-tv">1578億円</span>
+                  </div>
+                  <div class="stock-industry">[ゲームソフト開発、オンラインゲーム]</div>
+                  <div class="stock-desc">家庭用ゲーム機＆ソフトの世界的メーカー。家庭用ゲーム機「Nintendo Switch」、携帯型ゲーム機「Switch Lite」の開発・製造・販売、専用ゲーム機・スマホ向けゲームソフトの開発・販売。家庭用ゲーム機で世界を席巻（家庭用ゲーム</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>5032</strong></span>
+                    <span class="stock-name">ANYCOLOR</span>
+                    <span style="color:var(--red-text);font-weight:600;">+17.24%</span>
+                    <span class="stock-tv">122億円</span>
+                  </div>
+                  <div class="stock-industry">[動画配信]</div>
+                  <div class="stock-desc">VTuberビジネス会社。配信を中心に活動するVTuber グループ「にじさんじ」（人気バーチャルライバーを始め多種多様なインフルエンサーが所属するバーチャルYouTuberプロジェクト）を運営。「にじさんじ」「NIJISANJI EN」は</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>4755</strong></span>
+                    <span class="stock-name">楽天グループ</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.64%</span>
+                    <span class="stock-tv">98億円</span>
+                  </div>
+                  <div class="stock-industry">[ネット小売、ネット大手]</div>
+                  <div class="stock-desc">日本を代表するネットビジネス会社。インターネット、フィンテック、モバイルの3事業を基軸に、ショッピング・ポイント・書籍、旅行、エンタメ、証券・銀行・カード・決済、通信キャリアサービスを提供。インターネットサービス事業はショッピングモール「楽</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>4689</strong></span>
+                    <span class="stock-name">LINEヤフー</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.43%</span>
+                    <span class="stock-tv">83億円</span>
+                  </div>
+                  <div class="stock-industry">[ポータルサイト、ネット大手]</div>
+                  <div class="stock-desc">日本を代表するネット広告・Eコマース会社、ソフトバンクグループ。日本最大級のポータルサイト「Yahoo! JAPAN」、Eコマース(金融・広告サービス)、コミュニケーションアプリ「LINE」を運営。メディア事業（検索・アカウント広告、LIN</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>8473</strong></span>
+                    <span class="stock-name">SBIホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+1.04%</span>
+                    <span class="stock-tv">77億円</span>
+                  </div>
+                  <div class="stock-industry">[ネット証券、投資、ネット投資]</div>
+                  <div class="stock-desc">総合金融サービスグループ、ネット証券最大手。オンライン証券・銀行・保険の金融サービスをコアビジネスに資産運用・投資・暗号資産へと金融テクノロジーの融合による金融商品サービスを提供。金融サービス（証券・銀行・保険・住宅ローン・PTS/私設取引</div>
+                </div></div>
+        </div><div class="card card-bull" style="padding:14px 18px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:16px;font-weight:600;">▲ 運輸・物流</span>
+              <span style="font-size:12px;color:var(--text3);margin-left:8px;">
+                55銘柄 (40↑/12↓) ・ 売買代金合計 2431億円
+              </span>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--red-text);font-weight:700;font-size:15px;">時価総額加重 +1.19%</div>
+              <div style="color:var(--text3);font-size:11px;">単純平均 +1.02%</div>
+            </div>
+          </div>
+          <div class="stock-details"><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7013</strong></span>
+                    <span class="stock-name">IHI</span>
+                    <span style="color:var(--red-text);font-weight:600;">+2.69%</span>
+                    <span class="stock-tv">317億円</span>
+                  </div>
+                  <div class="stock-industry">[総合重機、造船、原子力]</div>
+                  <div class="stock-desc">総合重工業メーカー、（旧）石川島播磨重工業。航空機エンジン・ロケットシステム、LNGタンク・タービン、原子力機器、プラント基盤、海洋開発、舶用機械、産業システム、防衛機器システムの製造・販売。資源・エネルギー・環境、社会基盤（橋梁・水門、都</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>7012</strong></span>
+                    <span class="stock-name">川崎重工業</span>
+                    <span style="color:var(--red-text);font-weight:600;">+0.94%</span>
+                    <span class="stock-tv">235億円</span>
+                  </div>
+                  <div class="stock-industry">[総合重機、造船]</div>
+                  <div class="stock-desc">陸・海・空の輸送機器・システムの大手重工業メーカー。航空宇宙システム、エネルギーソリューション＆マリン、車両、精密機械・ロボット、パワースポーツ＆エンジンの各カンパニー製品の製造販売。総合エンジニアリング企業として陸・海・空のシステム（航空</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>9101</strong></span>
+                    <span class="stock-name">日本郵船</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-1.29%</span>
+                    <span class="stock-tv">167億円</span>
+                  </div>
+                  <div class="stock-industry">[海運（コンテナ・バルク）]</div>
+                  <div class="stock-desc">世界有数の総合海運企業。コンテナ船、バルク船（鉱石・穀物運搬船）、LNG運搬船などを保有・運航。国際海上輸送市場で大きなシェアを占め、グローバル貿易を支える基幹企業。</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>9202</strong></span>
+                    <span class="stock-name">ANAホールディングス</span>
+                    <span style="color:var(--red-text);font-weight:600;">+3.63%</span>
+                    <span class="stock-tv">138億円</span>
+                  </div>
+                  <div class="stock-industry">[航空]</div>
+                  <div class="stock-desc">航空輸送・国内路線トップの全日本空輸（ANA）を中核とする持株会社。航空事業（国内線旅客・国際線旅客・貨物運送、LCC運航、路線数211、296機の航空機保有）、航空関連事業、旅行事業を展開。世界最大の航空連合スターアライアンスに加盟。世界</div>
+                </div><div class="stock-detail">
+                  <div class="stock-detail-head">
+                    <span class="stock-code"><strong>9104</strong></span>
+                    <span class="stock-name">商船三井</span>
+                    <span style="color:var(--blue-text);font-weight:600;">-0.70%</span>
+                    <span class="stock-tv">127億円</span>
+                  </div>
+                  <div class="stock-industry">[海運（コンテナ・ばら積み船）]</div>
+                  <div class="stock-desc">日本最大級の海運会社。コンテナ船、ばら積み船、タンカーなどを運航し、国際海上輸送サービスを提供。LNG運搬船のオペレーション事業も展開。グローバルネットワークと多様な船舶保有により、海上物流インフラの中核を担う。</div>
+                </div></div>
+        </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">⭐ 注目銘柄 TOP10（銘柄深掘り分析付き）</h2>
+    <p class="section-meta">スコア=活況度25% × テクニカル25% × テーマ強度25% × ファンダメンタル25%（各カテゴリ0〜100点の加重平均）／ テーマ強度に<strong>米国-日本 個別銘柄ペア相関(過去90日 ラグ+1)</strong>を組込み／ 深掘り分析: Opus 4 教科書12章フレームワーク</p>
+    <div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">1</span>
+        <span class="catalyst-code">5032</span>
+        <span class="catalyst-name">ANYCOLOR</span>
+        <span class="badge badge-neutral">動画配信</span>
+        <span class="stock-score">スコア <strong>58.5</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥3,400 <span style="color:var(--red-text);">(+17.24%)</span> ・
+          出来高率 5.99% ・ 売買代金 122億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span> ・RSI(14日): <strong>68.1</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥3,036(+12.0%) / 25日¥3,055(+11.3%) / 75日¥3,070(+10.7%) <span class="badge badge-bear">パーフェクトベア ↘</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>📈 出来高トレンド: 増加</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>100</strong> / ROE <strong>57.6%</strong> / PER <strong>12.9</strong> / PBR <strong>6.38</strong> / 配当利回り <strong>2.35%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>日本株フロー ／ テーマ: VTuber事業 (関連: インターネット・デジタルメディア)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>CIEN</strong> <span style="color:var(--blue-text);">(-11.6%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.20</span> <span style="color:var(--text3);font-size:11px;">累積寄与: +2.34</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 82 / テクニカル 15 / テーマ 41 / ファンダ 96</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>VTuber事業で売上高が14,164→55,681百万円へ数年で約4倍成長。にじさんじのライブ・グッズ・コマース収益が牽引し、営業利益率36%・ROE57.6%と高収益を維持。少ない設備で稼ぐIP型ビジネスの効率性が強み。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>人気ライバー個人への依存度が高く、炎上・卒業・移籍が収益を直撃する構造的リスク。ファン人口の成長鈍化やコンテンツ飽和、海外展開の遅れが成長ペース減速につながる可能性がある。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>ライブイベント・グッズ販売の季節的積み上がりと、海外・コマース領域の新規収益源の立ち上がりが次四半期以降の売上に乗る。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 売上・EPSともに前年同期比で明確な増収増益トレンドを維持しており業績モメンタムは良好。IP型ビジネスでコスト構造が軽く高利益率を保てる一方、個別タレント依存の変動要因が残るため確信度は中程度。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">2</span>
+        <span class="catalyst-code">3092</span>
+        <span class="catalyst-name">ZOZO</span>
+        <span class="badge badge-neutral">ネット小売、カジュアル</span>
+        <span class="stock-score">スコア <strong>54.0</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥1,203 <span style="color:var(--red-text);">(+2.56%)</span> ・
+          出来高率 0.44% ・ 売買代金 47億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bull">🟢 buy</span> ・RSI(14日): <strong>54.0</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥1,165(+3.2%) / 25日¥1,185(+1.5%) / 75日¥1,162(+3.5%)</span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>95</strong> / ROE <strong>46.6%</strong> / PER <strong>21.3</strong> / PBR <strong>11.34</strong> / 配当利回り <strong>3.33%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>日本株フロー ／ テーマ: ファッション通販 (関連: アパレル・繊維)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>SNDK</strong> <span style="color:var(--blue-text);">(-8.6%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.35</span> ・ <strong>CIEN</strong> <span style="color:var(--blue-text);">(-11.6%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.25</span> ・ <strong>HPE</strong> <span style="color:var(--blue-text);">(-7.2%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.22</span> <span style="color:var(--text3);font-size:11px;">累積寄与: +4.31</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 55 / テクニカル 10 / テーマ 56 / ファンダ 95</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>ZOZOTOWNの商品取扱高拡大とBtoC広告・計測事業の伸長で売上228,373百万円・営業利益率30.4%を実現。高いプラットフォーム収益性とROE46.6%が示す資本効率の高さが強み。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>国内アパレルEC市場の成熟化で商品取扱高の伸び鈍化リスク。出店ブランドの販促費負担への敏感さや、ZOZOスーツ等の新規施策の収益化遅れが成長を下押しする可能性がある。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>年末商戦期のアパレル需要とヤフーショッピング連携・広告事業拡大による商品取扱高の積み上がり</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 売上は166,199→228,373百万円と着実に拡大し、営業利益率30%超のプラットフォーム収益構造が持続。小売は年末商戦のQ3偏重で季節的な積み上がりが見込め、業績モメンタムは維持されている。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">3</span>
+        <span class="catalyst-code">1878</span>
+        <span class="catalyst-name">大東建託</span>
+        <span class="badge badge-neutral">建設・ゼネコン</span>
+        <span class="stock-score">スコア <strong>52.8</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥3,401 <span style="color:var(--red-text);">(+1.86%)</span> ・
+          出来高率 0.64% ・ 売買代金 75億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bull">🟢 buy</span> ・RSI(14日): <strong>57.8</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥3,313(+2.7%) / 25日¥3,322(+2.4%) / 75日¥3,276(+3.8%)</span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>📉 出来高トレンド: 減少</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>78</strong> / ROE <strong>20.4%</strong> / PER <strong>10.2</strong> / PBR <strong>2.06</strong> / 配当利回り <strong>4.85%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>日本株フロー ／ テーマ: 賃貸住宅建設 (関連: 建設・インフラ)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>NBIS</strong> <span style="color:var(--blue-text);">(-9.9%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.31</span> ・ <strong>CIEN</strong> <span style="color:var(--blue-text);">(-11.6%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.25</span> ・ <strong>SNDK</strong> <span style="color:var(--blue-text);">(-8.6%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.24</span> <span style="color:var(--text3);font-size:11px;">累積寄与: +9.46</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 53 / テクニカル 7 / テーマ 66 / ファンダ 85</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>賃貸住宅の建設・管理一貫モデルで売上が毎期増加し5期で1.58兆→1.98兆円へ拡大。管理戸数の積み上がりで安定的な管理受託料収入が利益を下支えし、ROE20.4%と資本効率が高い。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>建設請負は国内の賃貸住宅着工需要と地主の投資意欲に依存し、人手不足と資材・労務費高騰で工事原価が上昇。空室率上昇や家賃保証の負担増が管理事業の採算を圧迫するリスクがある。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>管理戸数の継続増加による家賃収入・管理料のストック収益と、賃貸住宅建設の受注残の売上計上。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 売上は5期連続増収で管理事業のストック収益が安定的に積み上がっており、建設請負と合わせ業績モメンタムは維持。一方で建設コスト高騰と住宅需要の鈍化リスクが残るため確信度は中程度。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">4</span>
+        <span class="catalyst-code">7806</span>
+        <span class="catalyst-name">MTG</span>
+        <span class="badge badge-neutral">美容・エステ、化粧品</span>
+        <span class="stock-score">スコア <strong>52.8</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥6,090 <span style="color:var(--red-text);">(+4.82%)</span> ・
+          出来高率 0.91% ・ 売買代金 22億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bear">🔴 sell</span> ・RSI(14日): <strong>39.0</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥5,880(+3.6%) / 25日¥6,846(-11.0%) / 75日¥7,987(-23.7%) <span class="badge badge-bear">パーフェクトベア ↘</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>88</strong> / ROE <strong>16.6%</strong> / PER <strong>19.2</strong> / PBR <strong>3.88</strong> / 配当利回り <strong>0.69%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>日本株フロー ／ テーマ: 美容機器販売 (関連: 家具・生活サービス)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>AMAT</strong> <span style="color:var(--blue-text);">(-8.9%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.29</span> ・ <strong>INTC</strong> <span style="color:var(--blue-text);">(-7.4%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.30</span> ・ <strong>SNDK</strong> <span style="color:var(--blue-text);">(-8.6%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.22</span> <span style="color:var(--text3);font-size:11px;">累積寄与: +11.44</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 50 / テクニカル 10 / テーマ 76 / ファンダ 75</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>美容機器ReFaやSIXPADを核に売上高が42.8→98.8億円と4期で倍増、営業利益率10.8%・ROE16.6%と高収益を維持。ブランド型の商品開発力で継続成長している。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>美容機器は流行・景況感に左右される裁量消費品で、ReFa等ヒット商品への依存が高い。新製品の訴求力が鈍れば売上が一気に失速するリスクと、FCFがマイナスで在庫・広告投資先行の負担がある。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>ReFa・SIXPADの新モデル投入とインバウンド・海外展開の伸長が売上を押し上げる</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 直近期の売上が前年比大幅増（約143億円水準まで拡大）、EPSも247.7→282.9円と増益モメンタムが継続。ブランド商品の需要が乗っている一方、FCFマイナスと流行依存で確信度は中程度。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">5</span>
+        <span class="catalyst-code">6920</span>
+        <span class="catalyst-name">レーザーテック</span>
+        <span class="badge badge-neutral">半導体検査装置</span>
+        <span class="stock-score">スコア <strong>52.0</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥37,110 <span style="color:var(--red-text);">(+1.20%)</span> ・
+          出来高率 6.08% ・ 売買代金 2123億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span> ・RSI(14日): <strong>52.9</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥37,086(+0.1%) / 25日¥34,343(+8.1%) / 75日¥37,309(-0.5%)</span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>95</strong> / ROE <strong>33.9%</strong> / PER <strong>37.0</strong> / PBR <strong>13.90</strong> / 配当利回り <strong>0.95%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>industry_map + DB検索 + 日本株フロー ／ テーマ: 半導体検査装置 (関連: 半導体)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>VRT</strong> <span style="color:var(--blue-text);">(-7.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.46</span> ・ <strong>AMAT</strong> <span style="color:var(--blue-text);">(-8.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.38</span> ・ <strong>LRCX</strong> <span style="color:var(--blue-text);">(-7.2%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.40</span> <span style="color:var(--text3);font-size:11px;">累積寄与: -28.75</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 85 / テクニカル 10 / テーマ 28 / ファンダ 85</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>EUVマスク欠陥検査装置で実質独占的シェアを持ち、先端半導体の微細化進展とAI向け需要が検査装置投資を牽引。営業利益率45.7%、ROE33.9%と高収益構造が続いている。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>売上が前年251,477百万円から230,485百万円へ減少しており、顧客半導体メーカーの設備投資サイクルの波に業績が大きく左右される。特定装置への依存度が高く受注変動の影響を受けやすい。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>先端ロジック・HBM向けEUV関連検査装置の受注残と、次世代マスク検査装置の顧客導入進展が売上に寄与する見込み。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> EUV検査装置の独占的地位とAI向け先端投資の継続が業績を下支えするが、直近で売上高が前年比で減少しており受注サイクルの端境期にある可能性があり、確信度は中程度。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">6</span>
+        <span class="catalyst-code">6857</span>
+        <span class="catalyst-name">アドバンテスト</span>
+        <span class="badge badge-neutral">検査・分析機器、半導体検査装置</span>
+        <span class="stock-score">スコア <strong>51.0</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥27,015 <span style="color:var(--red-text);">(+0.95%)</span> ・
+          出来高率 2.67% ・ 売買代金 5301億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bear">🔴 sell</span> ・RSI(14日): <strong>44.8</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥27,508(-1.8%) / 25日¥27,723(-2.6%) / 75日¥32,470(-16.8%) <span class="badge badge-bear">パーフェクトベア ↘</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>100</strong> / ROE <strong>57.6%</strong> / PER <strong>26.4</strong> / PBR <strong>17.03</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>industry_map + DB検索 + 日本株フロー ／ テーマ: 半導体試験装置 (関連: 半導体)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>VRT</strong> <span style="color:var(--blue-text);">(-7.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.47</span> ・ <strong>AMAT</strong> <span style="color:var(--blue-text);">(-8.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.41</span> ・ <strong>CAT</strong> <span style="color:var(--blue-text);">(-7.8%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.44</span> <span style="color:var(--text3);font-size:11px;">累積寄与: -46.20</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 80 / テクニカル 10 / テーマ 28 / ファンダ 86</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>AI・HPC向け半導体の高性能化でSoC・メモリテスタ需要が拡大し、売上1.13兆円・営業利益率44.2%を達成。先端品のテスト工数増が装置需要を構造的に押し上げており、ROE57.6%の高収益を牽引している。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>半導体テスト装置は顧客の設備投資サイクルに連動し、スマホ・PC向けの需要調整や中国市場の規制・減速が受注変動を招く。AI需要の一服や大口顧客の投資抑制が稼働率と売上を急変させるリスクがある。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>AI向け先端SoC・HBMのテスト需要拡大とメモリテスタの出荷増が次四半期以降の売上に乗る見込み。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> AI・HPC向け半導体のテスト工数増という構造的需要が継続し、売上・EPSは前年比で大幅改善トレンド。高収益率と受注モメンタムが次四半期の業績に乗る蓋然性が高い。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">7</span>
+        <span class="catalyst-code">5706</span>
+        <span class="catalyst-name">ＭＫＣ</span>
+        <span class="badge badge-neutral">非鉄金属、半導体部材</span>
+        <span class="stock-score">スコア <strong>50.5</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥1,269 <span style="color:var(--red-text);">(+1.97%)</span> ・
+          出来高率 2.06% ・ 売買代金 151億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bear">🔴 sell</span> ・RSI(14日): <strong>27.8</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥1,261(+0.6%) / 25日¥1,365(-7.0%) / 75日¥9,796(-87.0%) <span class="badge badge-bear">パーフェクトベア ↘</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>100</strong> / ROE <strong>24.5%</strong> / PER <strong>9.3</strong> / PBR <strong>1.65</strong> / 配当利回り <strong>2.52%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>DB検索 + 日本株フロー ／ テーマ: 電解銅箔 (関連: 半導体, 金属・鉱業)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>CIEN</strong> <span style="color:var(--blue-text);">(-11.6%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.32</span> ・ <strong>NBIS</strong> <span style="color:var(--blue-text);">(-9.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.29</span> ・ <strong>AMAT</strong> <span style="color:var(--blue-text);">(-8.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.29</span> <span style="color:var(--text3);font-size:11px;">累積寄与: -29.47</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 77 / テクニカル 10 / テーマ 22 / ファンダ 93</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>機能材料・電子材料の半導体向け需要と貴金属リサイクル・非鉄製錬の統合事業が収益基盤。売上高7,585億円でROE24.5%、営業利益率17.3%と非鉄金属としては高い収益性を実現している。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>非鉄製錬・資源リサイクルは銅・貴金属価格の変動に収益が左右されやすく、機能材料は中国を含む半導体・自動車需要の減速がマージンを圧迫するリスクを抱える。為替変動も素材価格に影響する。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>半導体先端実装向け機能材料・電子材料の需要回復と、貴金属リサイクルの処理量増加が次四半期以降の収益に寄与する見込み。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 自己資本比率59.1%・D/Eレシオ0.70倍と財務は堅牢でFCFイールド7.0%とキャッシュ創出力も高い。半導体・電子材料の需要トレンドが収益を下支えするが、資源価格と中国需要の不透明感があるため確信度は中程度。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">8</span>
+        <span class="catalyst-code">6871</span>
+        <span class="catalyst-name">日本マイクロ</span>
+        <span class="badge badge-neutral">検査・分析機器、半導体検査装置</span>
+        <span class="stock-score">スコア <strong>50.5</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥10,170 <span style="color:var(--red-text);">(+0.94%)</span> ・
+          出来高率 3.88% ・ 売買代金 158億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span> ・RSI(14日): <strong>48.1</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥10,269(-1.0%) / 25日¥9,802(+3.8%) / 75日¥12,099(-15.9%)</span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>95</strong> / ROE <strong>20.9%</strong> / PER <strong>14.7</strong> / PBR <strong>3.98</strong> / 配当利回り <strong>2.05%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>DB検索 ／ テーマ: プローブカード (関連: 半導体)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>AMAT</strong> <span style="color:var(--blue-text);">(-8.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.47</span> ・ <strong>CAT</strong> <span style="color:var(--blue-text);">(-7.8%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.47</span> ・ <strong>NBIS</strong> <span style="color:var(--blue-text);">(-9.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.34</span> <span style="color:var(--text3);font-size:11px;">累積寄与: -42.67</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 80 / テクニカル 10 / テーマ 16 / ファンダ 96</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>半導体プローブカード・検査装置の需要拡大を背景に売上高が55,643→70,173百万円へ伸長、直近四半期EPSも503円と大幅増。AI向け先端半導体の検査工程増で高シェア製品の受注が業績を牽引している。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>半導体市況の循環性に依存し、スマホ・PC向けメモリ需要の変動で検査装置の受注が振れやすい。顧客の設備投資抑制局面に入ると売上が急減するリスクを抱える。FCFイールドがマイナスで投資負担も重い。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>AI・HPC向け先端半導体の検査工程増加に伴うプローブカード・検査装置の受注拡大が次四半期売上に乗る。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 直近四半期売上81,964百万円・EPS503円と前年同期比で明確な増収増益モメンタムを維持。AI向け先端半導体の検査需要拡大が受注を押し上げており、業績の積み上がり証跡が確認できる。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">9</span>
+        <span class="catalyst-code">5803</span>
+        <span class="catalyst-name">フジクラ</span>
+        <span class="badge badge-neutral">電線・ケーブル</span>
+        <span class="stock-score">スコア <strong>50.2</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥2,390 <span style="color:var(--red-text);">(+0.17%)</span> ・
+          出来高率 3.57% ・ 売買代金 1524億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bear">🔴 sell</span> ・RSI(14日): <strong>37.1</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥2,403(-0.5%) / 25日¥2,591(-7.8%) / 75日¥4,138(-42.2%) <span class="badge badge-bear">パーフェクトベア ↘</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>➡️ 出来高トレンド: 横ばい</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>100</strong> / ROE <strong>32.5%</strong> / PER <strong>12.1</strong> / PBR <strong>5.71</strong> / 配当利回り <strong>3.35%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>日本株フロー ／ テーマ: 光ファイバ・光ケーブル (関連: 電気設備・インフラ機器)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>CIEN</strong> <span style="color:var(--blue-text);">(-11.6%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.41</span> ・ <strong>GLW</strong> <span style="color:var(--blue-text);">(-6.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.56</span> ・ <strong>VRT</strong> <span style="color:var(--blue-text);">(-7.9%)</span> <span style="color:var(--text3);font-size:11px;">r=+0.43</span> <span style="color:var(--text3);font-size:11px;">累積寄与: -36.40</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 78 / テクニカル 10 / テーマ 18 / ファンダ 95</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）<span class="badge badge-neutral" style="margin-left:6px;">キャッシュ</span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>データセンター・生成AI向け光ファイバ・光接続製品の需要が爆発的に拡大し、エネルギー・情報通信部門が全社を牽引。売上は前期979→1,182兆円へ急伸、ROE32.5%・営業利益率16%と高収益体質を実現。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>AI向け光製品需要は設備投資サイクルに依存し、ハイパースケーラーの投資ペース鈍化で成長が急減速するリスク。自動車電装・エレクトロニクスは中国・車載需要の変動に晒され、需要一巡時の反動減が大きい。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>北米ハイパースケーラーのAIデータセンター向け光配線・光コネクタ需要の継続拡大と増産体制の稼働</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> AIデータセンター向け光インフラ需要という構造的成長ドライバーが継続し、売上・EPSは前年同期比で明確な増加モメンタムを維持。光接続製品の受注環境は強く、次四半期も業績が乗りやすい。ただし需要の反動減には注意が必要。</span>
+        </div>
+        
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank">10</span>
+        <span class="catalyst-code">3197</span>
+        <span class="catalyst-name">すかいらーくホールディングス</span>
+        <span class="badge badge-neutral">ファミリーレストラン</span>
+        <span class="stock-score">スコア <strong>50.2</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥3,651 <span style="color:var(--red-text);">(+1.67%)</span> ・
+          出来高率 1.01% ・ 売買代金 84億円</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span> ・RSI(14日): <strong>49.9</strong></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">移動平均</span><span>MA: 5日¥3,641(+0.3%) / 25日¥3,702(-1.4%) / 75日¥3,475(+5.1%)</span></div>
+        <div class="stock-meta-row"><span class="meta-label">出来高</span><span>📈 出来高トレンド: 増加</span></div>
+        <div class="stock-meta-row"><span class="meta-label">ファンダ</span><span>健全性<strong>78</strong> / ROE <strong>9.3%</strong> / PER <strong>40.5</strong> / PBR <strong>4.19</strong> / 配当利回り <strong>0.74%</strong></span></div>
+        <div class="stock-meta-row">
+          <span class="meta-label">選定理由</span>
+          <span>日本株フロー ／ テーマ: ファミリーレストラン (関連: 外食・レストラン)</span>
+        </div>
+        
+        <div class="stock-meta-row"><span class="meta-label">🔗 連動した米国銘柄</span><span><strong>AMD</strong> <span style="color:var(--blue-text);">(-6.9%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.33</span> ・ <strong>AMAT</strong> <span style="color:var(--blue-text);">(-8.9%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.25</span> ・ <strong>VRT</strong> <span style="color:var(--blue-text);">(-7.9%)</span> <span style="color:var(--text3);font-size:11px;">r=-0.21</span> <span style="color:var(--text3);font-size:11px;">累積寄与: +7.74</span></span></div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 63 / テクニカル 15 / テーマ 66 / ファンダ 57</span></div>
+        
+        <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+        <div class="stock-meta-row">
+          <span class="meta-label">買い材料</span>
+          <span>コロナ禍からの客数回復とメニュー値上げが浸透し、売上は前期比14%増の4,578億円へ拡大。ガスト・バーミヤン等の既存店売上が牽引し、原材料高を価格転嫁しつつ営業利益を積み上げている。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">リスク</span>
+          <span>人件費・食材費・電気代の高止まりがコスト圧迫要因で、ROIC3.9%と資本効率は低位。D/E1.76倍と借入依存度が高く、客数回復が鈍れば固定費負担とレバレッジが利益を圧迫するリスクがある。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">業績ドライバー</span>
+          <span>値上げ効果の通年寄与と新規出店・デジタル施策による客単価上昇が次四半期以降の増収増益に寄与する見込み。</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">決算またぎ</span>
+          <span><span class="badge badge-bull">hold</span> 既存店売上の回復基調と値上げ浸透による増収トレンドが継続しており、四半期進捗も順調。ただし食材・人件費高が続く中でコスト吸収ペースが鍵で、増益の確度は中程度にとどまる。</span>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">📊 好決算サプライズ × テーマ TOP10</h2>
+    <p class="section-meta">
+      株探イチオシサプライズ「直近3ヶ月のエレフォロ」(業績上振れ確定済み銘柄)
+      から、当日の注目セクター・テーマと連動する銘柄を独立抽出。
+      通常TOP10とは別軸の参考リスト。「翌日値上がり率」は決算発表翌日の実績値。
+    </p>
+    <div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">1</span>
+            <span class="catalyst-code">2726</span>
+            <span class="catalyst-name">パルグループホールディングス</span>
+            <span class="badge badge-neutral">小売業</span>
+            <span class="stock-score">スコア <strong>60.2</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常は8％増で5期連続最高益更新へ</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+7.1%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260407 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥1,368 <span style="color:var(--blue-text);">(-0.15%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>小売</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>アパレル事業に加え雑貨の3COINSが店舗数拡大と客単価上昇で成長を牽引、売上は5期連続増収で234,704百万円に到達。ROE22.9%・営業利益率11.6%と小売として高い収益性を確保している。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>国内衣料・雑貨は天候や消費マインドに左右されやすく、暖冬や物価高による節約志向が客数・単価を直撃する。円安進行時は輸入仕入れコスト上昇で粗利率が圧迫される構造を抱える。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>3COINSを中心とした雑貨業態の新規出店とEC拡大による既存店売上の積み上がりが次四半期に寄与する。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 売上は5期連続増収で直近も前年同期比で増収増益基調を維持、雑貨業態の出店効果が継続的に乗る見込み。ただし季節商材の消化や天候依存があり、上振れ確度は中程度にとどまる。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">2</span>
+            <span class="catalyst-code">6387</span>
+            <span class="catalyst-name">サムコ</span>
+            <span class="badge badge-neutral">機械</span>
+            <span class="stock-score">スコア <strong>57.0</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常を12％上方修正・最高益予想を上乗せ、配当も15円増額</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+23.6%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260612 1 ・ 信用</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥6,160 <span style="color:var(--red-text);">(+0.49%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>半導体</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>化合物半導体向けCVD・エッチング装置の需要拡大で売上は6.4→10.8億円へ継続成長、営業利益率27.8%とニッチ装置の高付加価値が収益を牽引。SiC/GaNパワー半導体や光デバイス向け装置が成長を支える。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>装置事業は顧客の設備投資サイクルに依存し、半導体市況の調整局面では受注が急減しやすい。特定の先端分野（SiC・フォトニクス）への集中度が高く、顧客の投資先送りが売上変動を増幅するリスク。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>SiC/GaNパワー半導体および光通信・フォトニクス向けの成膜・エッチング装置の受注が次四半期以降の売上に乗ってくる。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 売上高が前年比で二桁成長を継続し営業利益率27.8%と高水準を維持、化合物半導体向け装置需要が堅調で業績モメンタムは上向き。ただし短信の具体的受注残記述が確認できず確信度は中程度。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">3</span>
+            <span class="catalyst-code">6264</span>
+            <span class="catalyst-name">マルマエ</span>
+            <span class="badge badge-neutral">機械</span>
+            <span class="stock-score">スコア <strong>56.2</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常を30％上方修正・最高益予想を上乗せ、配当も7円増額</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+20.9%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260611 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥1,424 <span style="color:var(--blue-text);">(-0.21%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>半導体</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>半導体製造装置向け精密金属加工が需要回復局面にあり、売上高は前期14,022百万円から20,434百万円へ急伸、EPSも95.7円から132.6円へ拡大。先端半導体の設備投資増でチャンバー部品等の受注が牽引している。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>半導体製造装置市況は顧客の設備投資サイクルに連動し変動が激しく、主要顧客の投資抑制や中国向け規制強化で受注が急減するリスク。D/Eレシオ0.88倍とやや借入依存で、需要調整局面では固定費負担が利益を圧迫しやすい。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>先端半導体・パワー半導体向け設備投資の回復に伴うチャンバー・精密部品の受注増が次四半期以降の売上に乗る。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 売上高が前期比約46%増と明確な業績モメンタムが継続し、営業利益率20.2%・ROE27.7%と収益性も高水準。半導体投資回復の追い風で受注が積み上がっており、次四半期も増収基調が続く公算が大きい。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">4</span>
+            <span class="catalyst-code">3097</span>
+            <span class="catalyst-name">物語コーポレーション</span>
+            <span class="badge badge-neutral">小売業</span>
+            <span class="stock-score">スコア <strong>55.0</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>7-3月期(3Q累計)経常が34％増益で着地・1-3月期も42％増益</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+16.6%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260508 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥5,490 <span style="color:var(--red-text);">(+0.18%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>小売</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>焼肉きんぐ等の多ブランド展開で売上は73→151十億円と連続拡大。ROE20%、営業利益率8%と出店効率が高く、国内外食需要の回復と新規出店ペースが増収を牽引している。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>外食業態ゆえ人件費・食材費（牛肉・エネルギー）高騰が原価を圧迫しやすく、価格転嫁が遅れればマージンが縮む。既存店売上の鈍化や出店コスト増が利益率低下リスクとなる。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>新規出店の通期寄与と焼肉きんぐ・ゆず庵など主力ブランドの既存店客数増が次期売上に積み上がる見込み。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 売上は年次で一貫した増収トレンドを維持し、出店拡大による業績モメンタムが継続中。一方で食材・人件費高による利益率圧迫が懸念され、増益の確度は中程度にとどまる。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">5</span>
+            <span class="catalyst-code">2702</span>
+            <span class="catalyst-name">日本マクドナルドホールディングス</span>
+            <span class="badge badge-neutral">小売業</span>
+            <span class="stock-score">スコア <strong>54.5</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>1-3月期(1Q)経常は44％増益で着地</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+11.7%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260512 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥9,954 <span style="color:var(--blue-text);">(-0.96%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>小売</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>既存店売上が新商品・期間限定メニューと価格改定で堅調に伸び、売上高は5期連続増収で416,602百万円に到達。来店客数と客単価の両面改善が売上を牽引し、営業利益率12.8%を維持している。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>原材料・人件費・エネルギーコストの上昇が続き、価格改定が客数減を招く局面では利益率が圧迫される。フランチャイズ中心モデルでも物価高による消費者の節約志向が来店頻度を鈍化させるリスクがある。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>期間限定メニューと価格改定による客単価上昇、店舗改装・新規出店とデジタル施策による来店客数の積み上がりが次四半期売上に寄与。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 累計売上の四半期進捗が順調で5期連続増収と既存店の客数・客単価改善が継続。自己資本比率77%・D/E0.30倍と財務盤石で、コスト上昇下でも値上げ浸透により業績モメンタムが維持される見込み。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">6</span>
+            <span class="catalyst-code">6227</span>
+            <span class="catalyst-name">ＡＩメカテック</span>
+            <span class="badge badge-neutral">機械</span>
+            <span class="stock-score">スコア <strong>54.0</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>7-3月期(3Q累計)経常が186倍増益で着地・1-3月期は黒字浮上</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+16.0%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260515 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥4,090 <span style="color:var(--red-text);">(+1.61%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>産業機械</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）<span class="badge badge-neutral" style="margin-left:6px;">キャッシュ</span></div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>FPD・半導体製造装置の自動化需要を取り込み売上高が前期210億→352億へ急伸、営業利益率16.5%・ROE28.1%と高い。微細塗布・接合装置の受注拡大が収益を牽引している。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>FPD・半導体設備投資は顧客の投資サイクルに左右され、スポット案件依存で四半期ごとの売上変動が極めて大きい。直近四半期売上が104億と前四半期352億から大きく落ち込み、受注の端境期に入っている懸念がある。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>半導体後工程・パネルレベルパッケージ向け装置の受注と次世代微細化投資の立ち上がりが次期以降の売上に乗る見込み。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bear">avoid</span> 装置ビジネス特有の案件計上タイミングで売上・利益のブレが大きく、直近四半期EPSが前期ピークから大幅に低下しており受注の谷間が疑われる。次四半期の業績積み上がりを示す具体的証跡が乏しく、またぎはリスクが高い。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">7</span>
+            <span class="catalyst-code">6323</span>
+            <span class="catalyst-name">ローツェ</span>
+            <span class="badge badge-neutral">機械</span>
+            <span class="stock-score">スコア <strong>53.2</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常を44％上方修正・最高益予想を上乗せ、配当も8円増額</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+15.8%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20261008 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥2,876 <span style="color:var(--blue-text);">(-0.78%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>半導体</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>半導体ウェハ搬送ロボットの世界的シェアを背景に、売上128,794百万円・営業利益率24.2%と高収益を維持。半導体前工程・後工程向け搬送装置需要の回復で売上は前年比堅調に積み上がっている。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>最終需要が半導体設備投資サイクルに連動するため、メモリ・ファウンドリの投資抑制局面では受注が急減する構造。主要顧客である装置メーカーの計画次第で四半期業績が大きく振れるリスクがある。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>AI・先端ロジック向け半導体製造投資の回復に伴う搬送装置の受注増と中国含む海外出荷の拡大。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 通期売上128,794百万円に対し四半期ごとに売上が積み上がる形で増収基調を維持しており、半導体投資回復局面で受注モメンタムが継続する公算。ただし短信の定性コメントによる具体的裏付けが限定的なため確信度は中位。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">8</span>
+            <span class="catalyst-code">7606</span>
+            <span class="catalyst-name">ユナイテッドアローズ</span>
+            <span class="badge badge-neutral">小売業</span>
+            <span class="stock-score">スコア <strong>53.0</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常は8％増益、前期配当を7円増額・今期は3円増配へ</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+7.2%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260511 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥2,528 <span style="color:var(--red-text);">(+0.64%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>小売</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>セレクトショップ事業で売上が5期連続増収（118→164億円）、営業利益率5.5%・ROE15.3%を維持。自社ブランド企画力と都市型店舗の客単価上昇が増収を牽引し、インバウンド需要も追い風。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>アパレル小売は天候・気温変動に売上が左右され、暖冬や消費マインド悪化で在庫評価損リスク。FCFイールドがマイナスで店舗投資や在庫積み上がりがキャッシュを圧迫、原材料・円安による仕入コスト増も粗利を圧迫する懸念。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>秋冬商戦（Q3）の季節性需要とインバウンド回復、客単価上昇による既存店売上の積み上がり。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 5期連続増収のモメンタムと小売業が年末商戦のQ3偏重である季節性から、秋冬需要の取り込みで業績が次四半期に乗る公算。ただし天候・消費動向への感応度が高く、増益の確度は中程度にとどまる。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">9</span>
+            <span class="catalyst-code">3046</span>
+            <span class="catalyst-name">ジンズホールディングス</span>
+            <span class="badge badge-neutral">小売業</span>
+            <span class="stock-score">スコア <strong>52.8</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常を2％下方修正</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+18.6%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260410 1 ・ 貸借</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥7,670 <span style="color:var(--red-text);">(+4.21%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>小売</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）</div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>眼鏡SPAの商品力と機能性付加価値（ブルーライトカット等）を武器に、売上高が66,901→111,220百万円へ継続成長。ROE22.6%・営業利益率10.3%と直営店モデルの収益性が堅調で、国内外の店舗網拡大が伸びを牽引。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>小売専業ゆえ国内消費マインドの冷え込みや価格競争激化で既存店売上が鈍化するリスク。海外（中国等）出店の採算、原材料・物流コスト上昇が直営店マージンを圧迫しうる。FCFイールドがマイナスで出店投資負担が重い。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>新規出店の継続と機能性レンズ・高単価商品の構成比向上による既存店客単価の押し上げ。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> EPSが62.7→145.4→267.4→334.0と明確な増益モメンタムを維持し、直営店拡大と高付加価値商品の寄与で売上が年2桁成長。業績の積み上がり証跡は確認できるが、出店投資負担とFCFマイナスが継続する点が留意材料。</span>
+            </div>
+            
+          </div>
+        </div><div class="stock-card">
+          <div class="stock-card-head">
+            <span class="catalyst-rank">10</span>
+            <span class="catalyst-code">6327</span>
+            <span class="catalyst-name">北川精機</span>
+            <span class="badge badge-neutral">機械</span>
+            <span class="stock-score">スコア <strong>52.5</strong></span>
+          </div>
+          <div class="stock-card-body">
+            <div class="stock-meta-row">
+              <span class="meta-label">📊 サプライズ</span>
+              <span><strong>今期経常を5％上方修正・最高益予想を上乗せ、配当も6円増額</strong></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">翌日値上がり率(実績)</span>
+              <span><strong style="color:var(--red-text);">+19.3%</strong>
+              <span style="color:var(--text3);font-size:11px;">  発表 20260619 1 ・ 信用</span></span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">現在値</span>
+              <span>¥2,118 <span style="color:var(--blue-text);">(-0.19%)</span></span>
+            </div>
+            <div class="stock-meta-row"><span class="meta-label">テーマ</span><span>産業機械</span></div>
+            
+            <div class="catalyst-divider">🔬 銘柄深掘り分析（Opus）<span class="badge badge-neutral" style="margin-left:6px;">キャッシュ</span></div>
+            <div class="stock-meta-row">
+              <span class="meta-label">買い材料</span>
+              <span>プリント基板プレス装置が主力で、AI・サーバー向け高多層基板や車載基板の需要を背景に売上高66億円、営業利益率14.4%と好調。新素材プレスやラミネータ装置も展開し、産業機械として堅調な受注に支えられている。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">リスク</span>
+              <span>プリント基板・半導体製造装置向けは設備投資サイクルの影響を強く受け、顧客の投資抑制局面では受注が急減する。ソーラーパネル用ラミネータは市況変動が大きく、特定市場への依存が業績の振れ幅を拡大させるリスクがある。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">業績ドライバー</span>
+              <span>AI・高速通信向け高多層プリント基板の増産投資に伴うプレス装置の受注が次四半期以降の売上に乗ってくる可能性。</span>
+            </div>
+            <div class="stock-meta-row">
+              <span class="meta-label">決算またぎ</span>
+              <span><span class="badge badge-bull">hold</span> 売上高は5,032→6,607百万と増収傾向で、ROE13.2%・自己資本比率58.7%と財務も健全。高多層基板需要を背景に装置需要が持続する見通しだが、四半期売上に振れ（3,229→6,607）があり受注タイミング次第の面も残る。</span>
+            </div>
+            
+          </div>
+        </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">📉 空売り候補 TOP10（米国 outflow + テクニカル下落 + 過熱）</h2>
+    <p class="section-meta">
+      米国 outflow セクター連動 × テクニカル下落シグナル × バリュエーション過熱・信用買残急増
+      の総合スコア降順。スイングトレードの空売り候補として参考に。
+    </p>
+    <div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">1</span>
+        <span class="catalyst-code">6920</span>
+        <span class="catalyst-name">レーザーテック</span>
+        <span class="badge badge-neutral">半導体検査装置</span>
+        <span class="stock-score">空売りスコア <strong>45.9</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥37,110 <span style="color:var(--red-text);">(+1.20%)</span> ・出来高率 6.08%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span>  ・RSI(14日): <strong>52.9</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PER <strong>37.0</strong> / PBR <strong style='color:var(--red-text);'>13.9</strong>(過熱)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 85 / 下落 3 / 米国流出 90 / 過熱 5</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">2</span>
+        <span class="catalyst-code">6324</span>
+        <span class="catalyst-name">ハーモニックＤＳ</span>
+        <span class="badge badge-neutral">減速機</span>
+        <span class="stock-score">空売りスコア <strong>45.9</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥4,823 <span style="color:var(--red-text);">(+4.30%)</span> ・出来高率 2.05%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span>  ・RSI(14日): <strong>54.5</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PER <strong style='color:var(--red-text);'>63.4</strong>(過熱) / PBR <strong style='color:var(--red-text);'>5.5</strong>(過熱) / 貸借倍率 <strong>12.6倍</strong>(買い長)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 75 / 下落 3 / 米国流出 90 / 過熱 15</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">3</span>
+        <span class="catalyst-code">9984</span>
+        <span class="catalyst-name">ソフトバンクグループ</span>
+        <span class="badge badge-neutral">ベンチャー投資</span>
+        <span class="stock-score">空売りスコア <strong>45.9</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥3,458 <span style="color:var(--red-text);">(+4.79%)</span> ・出来高率 1.65%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span>  ・RSI(14日): <strong>48.0</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>—</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 90 / 下落 0 / 米国流出 83 / 過熱 15</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">4</span>
+        <span class="catalyst-code">6146</span>
+        <span class="catalyst-name">ディスコ</span>
+        <span class="badge badge-neutral">半導体製造装置</span>
+        <span class="stock-score">空売りスコア <strong>45.5</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥44,950 <span style="color:var(--red-text);">(+0.09%)</span> ・出来高率 2.03%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span>  ・RSI(14日): <strong>47.0</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PBR <strong style='color:var(--red-text);'>7.8</strong>(過熱)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 80 / 下落 3 / 米国流出 90 / 過熱 8</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">5</span>
+        <span class="catalyst-code">6857</span>
+        <span class="catalyst-name">アドバンテスト</span>
+        <span class="badge badge-neutral">半導体試験装置</span>
+        <span class="stock-score">空売りスコア <strong>44.9</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥27,015 <span style="color:var(--red-text);">(+0.95%)</span> ・出来高率 2.67%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bear">🔴 sell</span>  ・RSI(14日): <strong>44.8</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PBR <strong style='color:var(--red-text);'>17.0</strong>(過熱)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 80 / 下落 3 / 米国流出 90 / 過熱 5</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">6</span>
+        <span class="catalyst-code">4004</span>
+        <span class="catalyst-name">レゾナックＨ</span>
+        <span class="badge badge-neutral">半導体・電子材料</span>
+        <span class="stock-score">空売りスコア <strong>44.5</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥14,240 <span style="color:var(--red-text);">(+2.67%)</span> ・出来高率 1.96%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bull">🟢 buy</span>  ・RSI(14日): <strong>54.3</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PER <strong>35.0</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 75 / 下落 3 / 米国流出 90 / 過熱 8</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">7</span>
+        <span class="catalyst-code">6707</span>
+        <span class="catalyst-name">サンケン電気</span>
+        <span class="badge badge-neutral">パワー半導体</span>
+        <span class="stock-score">空売りスコア <strong>44.4</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥5,608 <span style="color:var(--red-text);">(+1.32%)</span> ・出来高率 0.66%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span>  ・RSI(14日): <strong>49.0</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PER <strong style='color:var(--red-text);'>112.1</strong>(過熱)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 55 / 下落 3 / 米国流出 83 / 過熱 38</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">8</span>
+        <span class="catalyst-code">285A</span>
+        <span class="catalyst-name">キオクシアホールディングス</span>
+        <span class="badge badge-neutral">半導体メモリ</span>
+        <span class="stock-score">空売りスコア <strong>43.9</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥9,526 <span style="color:var(--red-text);">(+1.59%)</span> ・出来高率 9.34%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-neutral">⚪ neutral</span>  ・RSI(14日): <strong>42.2</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PBR <strong style='color:var(--red-text);'>5.2</strong>(過熱) / 貸借倍率 <strong>12.7倍</strong>(買い長)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 80 / 下落 3 / 米国流出 90 / 過熱 0</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">9</span>
+        <span class="catalyst-code">6721</span>
+        <span class="catalyst-name">ウインテスト</span>
+        <span class="badge badge-neutral">半導体検査装置</span>
+        <span class="stock-score">空売りスコア <strong>43.9</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥108 <span style="color:var(--red-text);">(+1.89%)</span> ・出来高率 2.15%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bull">🟢 buy</span>  ・RSI(14日): <strong>50.0</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>PER <strong style='color:var(--red-text);'>117.4</strong>(過熱) / PBR <strong style='color:var(--red-text);'>23.8</strong>(過熱) / 貸借倍率 <strong>1170.1倍</strong>(買い長)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 72 / 下落 0 / 米国流出 55 / 過熱 65</span></div>
+      </div>
+    </div><div class="stock-card">
+      <div class="stock-card-head">
+        <span class="catalyst-rank" style="background:var(--blue-text);">10</span>
+        <span class="catalyst-code">2737</span>
+        <span class="catalyst-name">トーメンデバイス</span>
+        <span class="badge badge-neutral">半導体商社</span>
+        <span class="stock-score">空売りスコア <strong>43.5</strong></span>
+      </div>
+      <div class="stock-card-body">
+        <div class="stock-meta-row">
+          <span class="meta-label">価格</span>
+          <span>¥24,700 <span style="color:var(--blue-text);">(-4.60%)</span> ・出来高率 3.55%</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">テクニカル</span>
+          <span><span class="badge badge-bull">🟢 buy</span>  ・RSI(14日): <strong>47.0</strong></span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">過熱・需給</span>
+          <span>貸借倍率 <strong>372.8倍</strong>(買い長)</span>
+        </div>
+        <div class="stock-meta-row">
+          <span class="meta-label">米国整合</span>
+          <span><span class="badge badge-bear">米国outflow ✓</span></span>
+        </div>
+        <div class="stock-meta-row"><span class="meta-label">スコア内訳</span><span>活況 80 / 下落 3 / 米国流出 80 / 過熱 13</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cost-section">
+    <h2 class="section-title">💰 APIコスト</h2>
+    <div class="cost-grid">
+      <div class="cost-cell">
+        <div class="cost-label">本日</div>
+        <div class="cost-value">¥485</div>
+        <div class="cost-sub">17件</div>
+      </div>
+      <div class="cost-cell">
+        <div class="cost-label">今月累計</div>
+        <div class="cost-value">¥1,682</div>
+        <div class="cost-sub">59件</div>
+      </div>
+      <div class="cost-cell" style="flex:2;">
+        <div class="cost-label">詳細</div>
+        <a href="https://console.anthropic.com" target="_blank" style="color:var(--blue-text);">https://console.anthropic.com</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    AI分析: Claude Sonnet 4.6 (Phase 1〜7) / Claude Opus 4 (Phase 8)<br>
+    データソース: 立花証券e支店API・Finnhub・KABU+・EDINET DB・Yahoo Finance JP<br>
+    <strong>本レポートはAIによる自動分析です。投資判断は自己責任でお願いします。</strong>
+  </div>
+</div>
+</body>
+</html>
